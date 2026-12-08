@@ -1,0 +1,21 @@
+<Window x:Class="WpfControls.Demo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
+        xmlns:viewModels="clr-namespace:WpfControls.Demo.ViewModels"
+        Title="WPF 控件库演示"
+        Width="720"
+        Height="420"
+        MinWidth="360"
+        MinHeight="240"
+        WindowStartupLocation="CenterScreen">
+    <TabControl Margin="16">
+        <TabItem Header="NumericUpDown">
+            <samples:NumericUpDownSampleView>
+                <samples:NumericUpDownSampleView.DataContext>
+                    <viewModels:NumericUpDownSampleViewModel />
+                </samples:NumericUpDownSampleView.DataContext>
+            </samples:NumericUpDownSampleView>
+        </TabItem>
+    </TabControl>
+</Window>

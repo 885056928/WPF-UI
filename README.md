@@ -1,2 +1,63 @@
-# WPF-UI
-专属于WPF的自定义控件库
+# WPF 自定义控件库
+
+用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。演示程序包含可交互的控件示例。
+
+## 构建与运行
+
+在 Windows 上安装 .NET 10 SDK，或使用支持以 .NET 10 为目标的较新 SDK。运行演示需要 .NET 10 Desktop Runtime。
+
+在解决方案目录执行以下命令。
+
+```powershell
+dotnet build .\WPF-UI.sln
+dotnet run --project .\WpfControls.Demo\WpfControls.Demo.csproj
+```
+
+使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WpfControls.Demo` 设为启动项目。
+
+## 项目布局
+
+| 目录或文件 | 用途 |
+| --- | --- |
+| `WPF-UI/Controls/` | 控件类与交互逻辑，也可存放固定布局的 `UserControl`。 |
+| `WPF-UI/Themes/Generic.xaml` | 可换模板控件的默认样式入口。 |
+| `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
+| `WpfControls.Demo/Views/Samples/` | 控件演示页，由演示程序主窗口提供入口。 |
+| `WpfControls.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
+
+演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
+
+控件库生成 `WPF-UI.dll`。在 XAML 中使用 `assembly=WPF-UI` 引用该程序集。
+
+## 新增控件
+
+1. 确定控件用途、公开属性、默认值和边界行为，再选择样式、`UserControl` 或可换模板的控件。
+2. 将控件实现放进 `Controls/`。可换模板的控件使用同名样式字典，并录入 `Themes/Generic.xaml`；原生控件的可选样式可按需放进独立的 `Styles/` 目录。
+3. 添加演示页和主窗口入口。根据控件用途展示默认用法、数据绑定和关键边界。
+4. 构建解决方案并运行演示页，检查默认样式、相关交互和 WPF 绑定输出。
+5. 更新 README 中的控件清单，记录用法、默认值和兼容性相关约定。
+
+## 控件清单
+
+### NumericUpDown
+
+可直接输入的数值控件，支持按钮和方向键步进。打开演示程序中的 **NumericUpDown** 页签，可用输入框和滑块验证双向绑定。
+
+```xml
+<controls:NumericUpDown xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                        Minimum="-10"
+                        Maximum="10"
+                        SmallChange="0.25"
+                        Value="{Binding Setpoint}" />
+```
+
+| 属性 | 默认值 | 行为 |
+| --- | --- | --- |
+| `Minimum` | `0` | 数值下限。 |
+| `Maximum` | `100` | 数值上限。有效上限至少等于下限。 |
+| `SmallChange` | `1` | 按钮或 ↑ / ↓ 每次调整的步长，可设为非负有限数，支持小数。 |
+| `Value` | `0` | 当前 `double` 数值，受上下限约束。绑定默认双向。 |
+
+- Enter 或移出焦点时提交输入。超出范围的数值取相应的边界值。
+- 空白、无法解析或非有限的输入会恢复为当前值。编辑中可用 Esc 恢复；按钮和 ↑ / ↓ 会在输入的数值上步进。
+- 自定义模板可提供 `PART_TextBox`（`TextBox`）、`PART_DecreaseButton` 和 `PART_IncreaseButton`（`ButtonBase`），以保留相应交互。将步进按钮设为 `Focusable="False"`，可保留输入焦点，并在一次步进中直接提交最终值。
