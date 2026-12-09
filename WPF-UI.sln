@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF-UI", "WPF-UI\WPF-UI.csproj", "{CD1C4363-752F-4244-9EAA-9FD7B665B9BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfControls.Demo", "WpfControls.Demo\WpfControls.Demo.csproj", "{0C5EEF93-EA14-4865-95EC-B7EF39CE3DCC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF-UI.Demo", "WPF-UI.Demo\WPF-UI.Demo.csproj", "{0C5EEF93-EA14-4865-95EC-B7EF39CE3DCC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

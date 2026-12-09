@@ -10,10 +10,10 @@
 
 ```powershell
 dotnet build .\WPF-UI.sln
-dotnet run --project .\WpfControls.Demo\WpfControls.Demo.csproj
+dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 ```
 
-使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WpfControls.Demo` 设为启动项目。
+使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WPF-UI.Demo` 设为启动项目。
 
 ## 项目布局
 
@@ -22,8 +22,8 @@ dotnet run --project .\WpfControls.Demo\WpfControls.Demo.csproj
 | `WPF-UI/Controls/` | 控件类与交互逻辑，也可存放固定布局的 `UserControl`。 |
 | `WPF-UI/Themes/Generic.xaml` | 可换模板控件的默认样式入口。 |
 | `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
-| `WpfControls.Demo/Views/Samples/` | 控件演示页，由演示程序主窗口提供入口。 |
-| `WpfControls.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
+| `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示程序主窗口提供入口。 |
+| `WPF-UI.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
 
 演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
 
