@@ -210,7 +210,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### 勾选框（AnimatedCheckBox）
 
-选中时，对勾从左下侧沿折点画向右上方，约 200 毫秒画完。取消选中时隐藏对勾，再次选中会从起点重新绘制。勾选框配色随主题切换。
+选中时，对勾从左下侧沿折点画向右上方。取消选中时，对勾沿原路径从右上擦回左下，擦完后恢复空框样式。完整绘制和擦除各约 200 毫秒，动画途中切换会从当前笔画反向继续。勾选框配色随主题切换。
 
 ```xml
 <controls:AnimatedCheckBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"

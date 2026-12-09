@@ -29,16 +29,7 @@
                                       HorizontalAlignment="Center" VerticalAlignment="Center"
                                       Visibility="Hidden" IsHitTestVisible="False"
                                       Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=OnAction}}"
-                                      StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
-                                    <Path.Data>
-                                        <PathGeometry>
-                                            <PathFigure StartPoint="3,8.5">
-                                                <LineSegment Point="3,8.5" />
-                                                <LineSegment Point="3,8.5" />
-                                            </PathFigure>
-                                        </PathGeometry>
-                                    </Path.Data>
-                                </Path>
+                                      StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                                 <Border x:Name="IndeterminateMark" Width="9" Height="2" CornerRadius="1"
                                         HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"
                                         Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=OnAction}}" />
@@ -52,30 +43,11 @@
                         <Trigger Property="HasContent" Value="False">
                             <Setter TargetName="LabelPresenter" Property="Margin" Value="0" />
                         </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
+                        <!-- 擦除结束后才隐藏对勾，此时底框随对勾一起恢复未选中样式。 -->
+                        <DataTrigger Binding="{Binding Visibility, ElementName=CheckMark}" Value="Visible">
                             <Setter TargetName="Box" Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
-                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
-                            <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="DrawCheckMark" HandoffBehavior="SnapshotAndReplace">
-                                    <Storyboard>
-                                        <!-- 第一段绘制时两个端点同步移动；到折点后只继续推进第二段。 -->
-                                        <PointAnimation Storyboard.TargetName="CheckMark"
-                                                        Storyboard.TargetProperty="(Path.Data).(PathGeometry.Figures)[0].(PathFigure.Segments)[0].(LineSegment.Point)"
-                                                        From="3,8.5" To="6.5,12" Duration="0:0:0.065" />
-                                        <PointAnimationUsingKeyFrames Storyboard.TargetName="CheckMark"
-                                                                      Storyboard.TargetProperty="(Path.Data).(PathGeometry.Figures)[0].(PathFigure.Segments)[1].(LineSegment.Point)">
-                                            <LinearPointKeyFrame KeyTime="0:0:0" Value="3,8.5" />
-                                            <LinearPointKeyFrame KeyTime="0:0:0.065" Value="6.5,12" />
-                                            <LinearPointKeyFrame KeyTime="0:0:0.2" Value="13.5,4.5" />
-                                        </PointAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <RemoveStoryboard BeginStoryboardName="DrawCheckMark" />
-                            </Trigger.ExitActions>
-                        </Trigger>
+                        </DataTrigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
                             <Setter TargetName="Box" Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
