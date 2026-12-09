@@ -22,12 +22,11 @@ internal sealed class CalendarRangeMarkConverter : IMultiValueConverter
             return CalendarRangeMark.None;
         }
 
-        if (values[1] is DateTime pending)
-        {
-            return date.Date == pending.Date ? CalendarRangeMark.Single : CalendarRangeMark.None;
-        }
+        DateRange? activeRange = values[1] is DateTime start
+            ? new DateRange(start, values[4] as DateTime? ?? start)
+            : values[2] as DateRange?;
 
-        if (values[2] is not DateRange range || date.Date < range.StartDate || date.Date > range.EndDate)
+        if (activeRange is not DateRange range || date.Date < range.StartDate || date.Date > range.EndDate)
         {
             return CalendarRangeMark.None;
         }

@@ -4,6 +4,7 @@
 
     <controls:CalendarRangeMarkConverter x:Key="CalendarRangeMarkConverter" />
     <SolidColorBrush x:Key="CalendarRangeBrush" Color="#D7E9E2" />
+    <SolidColorBrush x:Key="CalendarRangePreviewBrush" Color="#EAF4EF" />
 
     <Style x:Key="CalendarPickerTriggerStyle" TargetType="{x:Type Button}">
         <Setter Property="MinHeight" Value="40" />
@@ -70,13 +71,14 @@
                 <ControlTemplate TargetType="{x:Type CalendarDayButton}">
                     <Grid x:Name="DayCell" Background="Transparent">
                         <Border x:Name="RangeBand" Margin="0,2"
-                                Background="{StaticResource CalendarRangeBrush}">
+                                Background="{StaticResource CalendarRangePreviewBrush}">
                             <Border.Tag>
                                 <MultiBinding Converter="{StaticResource CalendarRangeMarkConverter}">
                                     <Binding Path="DataContext" RelativeSource="{RelativeSource TemplatedParent}" />
                                     <Binding Path="DataContext.PendingStartDate" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                     <Binding Path="DataContext.SelectedRange" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                     <Binding Path="FirstDayOfWeek" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
+                                    <Binding Path="DataContext.PreviewEndDate" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                 </MultiBinding>
                             </Border.Tag>
                         </Border>
@@ -88,6 +90,9 @@
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding DataContext.PendingStartDate, RelativeSource={RelativeSource AncestorType={x:Type Calendar}}}" Value="{x:Null}">
+                            <Setter TargetName="RangeBand" Property="Background" Value="{StaticResource CalendarRangeBrush}" />
+                        </DataTrigger>
                         <Trigger SourceName="RangeBand" Property="Tag" Value="{x:Static controls:CalendarRangeMark.None}">
                             <Setter TargetName="RangeBand" Property="Visibility" Value="Collapsed" />
                         </Trigger>

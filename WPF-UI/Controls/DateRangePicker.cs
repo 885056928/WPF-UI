@@ -51,6 +51,11 @@ public class DateRangePicker : CalendarPickerBase
 
     public static readonly DependencyProperty PendingStartDateProperty = PendingStartDatePropertyKey.DependencyProperty;
 
+    private static readonly DependencyPropertyKey PreviewEndDatePropertyKey = DependencyProperty.RegisterReadOnly(
+        nameof(PreviewEndDate), typeof(DateTime?), typeof(DateRangePicker), new PropertyMetadata(null));
+
+    public static readonly DependencyProperty PreviewEndDateProperty = PreviewEndDatePropertyKey.DependencyProperty;
+
     public DateRange? SelectedRange
     {
         get => (DateRange?)GetValue(SelectedRangeProperty);
@@ -59,21 +64,32 @@ public class DateRangePicker : CalendarPickerBase
 
     public DateTime? PendingStartDate => (DateTime?)GetValue(PendingStartDateProperty);
 
+    public DateTime? PreviewEndDate => (DateTime?)GetValue(PreviewEndDateProperty);
+
     public override void OnApplyTemplate()
     {
         if (CalendarPart is not null)
         {
             CalendarPart.PreviewMouseLeftButtonUp -= OnCalendarMouseUp;
+            CalendarPart.PreviewMouseMove -= OnCalendarMouseMove;
+            CalendarPart.MouseLeave -= OnCalendarMouseLeave;
+            CalendarPart.DisplayDateChanged -= OnCalendarViewChanged;
+            CalendarPart.DisplayModeChanged -= OnCalendarViewChanged;
             CalendarPart.PreviewKeyDown -= OnCalendarKeyDown;
             CalendarPart.RemoveHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick));
         }
 
         base.OnApplyTemplate();
+        ClearValue(PreviewEndDatePropertyKey);
 
         if (CalendarPart is not null)
         {
             // 按明确的日期激活处理，方向键移动焦点不会误选范围终点。
             CalendarPart.PreviewMouseLeftButtonUp += OnCalendarMouseUp;
+            CalendarPart.PreviewMouseMove += OnCalendarMouseMove;
+            CalendarPart.MouseLeave += OnCalendarMouseLeave;
+            CalendarPart.DisplayDateChanged += OnCalendarViewChanged;
+            CalendarPart.DisplayModeChanged += OnCalendarViewChanged;
             CalendarPart.PreviewKeyDown += OnCalendarKeyDown;
             CalendarPart.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick), true);
         }
@@ -101,6 +117,7 @@ public class DateRangePicker : CalendarPickerBase
     {
         base.OnDropDownClosed();
         SetValue(PendingStartDatePropertyKey, null);
+        ClearValue(PreviewEndDatePropertyKey);
     }
 
     private void OnCalendarMouseUp(object sender, MouseButtonEventArgs e)
@@ -110,6 +127,32 @@ public class DateRangePicker : CalendarPickerBase
             SelectDay(calendar, date);
             e.Handled = true;
         }
+    }
+
+    private void OnCalendarMouseMove(object sender, MouseEventArgs e)
+    {
+        if (PendingStartDate is null)
+        {
+            return;
+        }
+
+        // 预览只影响日历底色，第二次明确点选时才更新绑定值。
+        DateTime? date = GetActiveDay(e.OriginalSource)?.DataContext as DateTime?;
+        if (PreviewEndDate != date)
+        {
+            SetValue(PreviewEndDatePropertyKey, date);
+        }
+    }
+
+    private void OnCalendarMouseLeave(object sender, MouseEventArgs e)
+    {
+        ClearValue(PreviewEndDatePropertyKey);
+    }
+
+    private void OnCalendarViewChanged(object? sender, RoutedEventArgs e)
+    {
+        // 翻月或切换年份视图会复用日期单元，丢弃上一个视图的悬停日期。
+        ClearValue(PreviewEndDatePropertyKey);
     }
 
     private void OnCalendarKeyDown(object sender, KeyEventArgs e)

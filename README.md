@@ -127,4 +127,6 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 </StackPanel>
 ```
 
-已确认的范围会在各周对应的位置连续高亮。关闭尚未选完的范围时，保留上次结果。日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。
+点选起始日后，将鼠标移到另一日期即可用浅色预览两日之间的范围。鼠标离开日历后只标记起始日，点击第二个日期后确认并更新 `SelectedRange`。已确认的范围会在各周对应的位置连续高亮。关闭尚未选完的范围时，保留上次结果。
+
+日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。
