@@ -1,0 +1,11 @@
+<UserControl x:Class="WpfControls.Demo.Views.Samples.SpringButtonSampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+
+    <StackPanel Margin="20" MaxWidth="360">
+        <controls:SpringButton HorizontalAlignment="Left" MinWidth="132" Content="弹簧按钮" />
+        <TextBlock Margin="0,12,0,0" TextWrapping="Wrap"
+                   Text="用鼠标按住按钮，或聚焦后按住空格键，松开时观察回弹。" />
+    </StackPanel>
+</UserControl>

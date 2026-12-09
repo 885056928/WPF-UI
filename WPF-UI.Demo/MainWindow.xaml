@@ -95,5 +95,8 @@
         <TabItem Header="日期选择器">
             <samples:CalendarPickerSampleView />
         </TabItem>
+        <TabItem Header="弹簧按钮">
+            <samples:SpringButtonSampleView />
+        </TabItem>
     </TabControl>
 </Window>

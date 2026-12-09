@@ -126,3 +126,15 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - `SuggestionsSource` 接受 `IEnumerable<string>`，支持绑定 `ObservableCollection<string>`。输入时按包含关系匹配，英文忽略大小写。每个候选项中命中关键词的文字会用绿色粗体标出。
 - 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。
 - 输入有内容时，点击右侧的 **×** 可清空 `Text` 并收起候选列表，光标留在输入框内。空内容和只读状态会隐藏清空按钮。
+
+### 弹簧按钮（SpringButton）
+
+`SpringButton` 继承 WPF `Button`，可使用 `Content`、`Click`、`Command` 和 `CommandParameter`。在 Demo 左侧选择 **弹簧按钮**，可用鼠标或空格键试按。
+
+```xml
+<controls:SpringButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                       Content="保存"
+                       Command="{Binding SaveCommand}" />
+```
+
+按钮以中心为基准，按下缩到原尺寸的 96%。松手时回弹到 103.5%，再平滑恢复至 100%。缩放只影响按钮外观，布局尺寸保持稳定。

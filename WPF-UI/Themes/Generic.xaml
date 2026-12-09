@@ -3,5 +3,6 @@
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/FloatingLabelTextBox.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/FileUpload.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/CalendarPickers.xaml" />
+        <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/SpringButton.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
