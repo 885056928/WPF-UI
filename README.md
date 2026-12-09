@@ -15,6 +15,8 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WPF-UI.Demo` 设为启动项目。
 
+Demo 默认窗口尺寸为 960 × 600（WPF 设备无关单位）。缩小窗口时，左侧控件菜单可滚动，主题和语言选项固定在侧栏底部。
+
 ## 多语言
 
 首次启动 Demo 时使用**简体中文**，可在左侧底部的**语言**下拉框切换为 **English**。菜单、控件提示、日历月份及星期、已有上传状态和校验信息会即时更新，当前输入、选中值和主题保持不变。
