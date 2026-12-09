@@ -124,6 +124,8 @@ public class DateRangePicker : CalendarPickerBase
         }
 
         nextCalendar.SetCurrentValue(Calendar.DisplayModeProperty, CalendarMode.Month);
+        UpdateMonthNavigation(calendar);
+        UpdateMonthNavigation(nextCalendar);
         ShowMonthPair(date);
         SetCalendarSelection(nextCalendar, ShowsMonth(nextCalendar, date) ? date : nextCalendar.DisplayDate);
         SetCalendarSelection(calendar, ShowsMonth(calendar, date) ? date : calendar.DisplayDate);
@@ -205,6 +207,33 @@ public class DateRangePicker : CalendarPickerBase
     {
         // 年月视图切换会复用日期单元，丢弃上一个视图的悬停日期。
         ClearValue(PreviewEndDatePropertyKey);
+        if (sender is Calendar calendar)
+        {
+            UpdateMonthNavigation(calendar);
+        }
+    }
+
+    private void UpdateMonthNavigation(Calendar calendar)
+    {
+        if (nextCalendar is null || CalendarPart is null)
+        {
+            return;
+        }
+
+        calendar.ApplyTemplate();
+        if (calendar.Template?.FindName("PART_CalendarItem", calendar) is not CalendarItem calendarItem)
+        {
+            return;
+        }
+
+        calendarItem.ApplyTemplate();
+        string innerButtonName = calendar == CalendarPart ? "PART_NextButton" : "PART_PreviousButton";
+        if (calendarItem.Template?.FindName(innerButtonName, calendarItem) is ButtonBase button)
+        {
+            // 保留内侧按钮的占位，让月份标题居中。年份和年代视图仍使用原生双向导航。
+            Visibility visibility = calendar.DisplayMode == CalendarMode.Month ? Visibility.Hidden : Visibility.Visible;
+            button.SetCurrentValue(VisibilityProperty, visibility);
+        }
     }
 
     private void ShowMonthPair(DateTime date)
