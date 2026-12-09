@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.IO;
+using System.Windows.Media.Imaging;
 
 namespace WpfControls.Controls;
 
@@ -32,6 +33,8 @@ public sealed class FileUploadItem : INotifyPropertyChanged
 
     public string SizeText => FormatSize(SizeBytes);
 
+    public BitmapSource? Thumbnail { get; private set; }
+
     public int Progress { get; private set; }
 
     public FileUploadState State { get; private set; }
@@ -48,6 +51,12 @@ public sealed class FileUploadItem : INotifyPropertyChanged
     };
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    internal void SetThumbnail(BitmapSource thumbnail)
+    {
+        Thumbnail = thumbnail;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Thumbnail)));
+    }
 
     internal void ReportProgress(int value)
     {

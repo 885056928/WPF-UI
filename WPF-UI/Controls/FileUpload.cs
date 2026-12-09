@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 namespace WpfControls.Controls;
@@ -77,6 +78,7 @@ public class FileUpload : Control
 
     private readonly ObservableCollection<FileUploadItem> files = new();
     private readonly SemaphoreSlim uploadGate = new(1, 1);
+    private readonly SemaphoreSlim thumbnailGate = new(1, 1);
     private readonly Dictionary<FileUploadItem, CancellationTokenSource> cancellations = new();
     private Button? dropArea;
 
@@ -175,7 +177,7 @@ public class FileUpload : Control
         }
 
         // 即使外部在没有同步上下文的界面线程调用，也在 Dispatcher 上登记本批任务。
-        return Dispatcher.InvokeAsync(() => Task.WhenAll(added.Select(file => UploadQueuedFileAsync(file, upload)))).Task.Unwrap();
+        return Dispatcher.InvokeAsync(() => Task.WhenAll(added.Select(file => ProcessQueuedFileAsync(file, upload)))).Task.Unwrap();
     }
 
     /// <summary>
@@ -184,20 +186,28 @@ public class FileUpload : Control
     public void RemoveFile(FileUploadItem file)
     {
         VerifyAccess();
-        if (!files.Remove(file) || !cancellations.TryGetValue(file, out CancellationTokenSource? cancellation)
-            || file.State is not (FileUploadState.Pending or FileUploadState.Uploading))
+        if (!files.Remove(file) || !cancellations.TryGetValue(file, out CancellationTokenSource? cancellation))
         {
             return;
         }
 
-        file.SetState(FileUploadState.Canceled);
+        bool wasPendingOrUploading = file.State is FileUploadState.Pending or FileUploadState.Uploading;
+        if (wasPendingOrUploading)
+        {
+            file.SetState(FileUploadState.Canceled);
+        }
+
         try
         {
             cancellation.Cancel();
         }
         catch (AggregateException exception)
         {
-            file.SetState(FileUploadState.Canceled, exception);
+            if (wasPendingOrUploading)
+            {
+                file.SetState(FileUploadState.Canceled, exception);
+            }
+
             SetValue(ValidationMessagePropertyKey, $"{file.Name}：通知上传函数取消时出错。");
         }
     }
@@ -312,10 +322,47 @@ public class FileUpload : Control
         return null;
     }
 
-    private async Task UploadQueuedFileAsync(FileUploadItem file, FileUploadHandler upload)
+    private async Task ProcessQueuedFileAsync(FileUploadItem file, FileUploadHandler upload)
     {
         using CancellationTokenSource cancellation = cancellations[file];
         CancellationToken token = cancellation.Token;
+        try
+        {
+            await Task.WhenAll(LoadThumbnailAsync(file, token), UploadQueuedFileAsync(file, upload, token));
+        }
+        finally
+        {
+            cancellations.Remove(file);
+        }
+    }
+
+    private async Task LoadThumbnailAsync(FileUploadItem file, CancellationToken token)
+    {
+        try
+        {
+            // 图片解码会同步读取文件，单独在后台逐张处理，避免阻塞界面或等待上传队列。
+            await thumbnailGate.WaitAsync(token);
+            try
+            {
+                BitmapSource? thumbnail = await Task.Run(() => FileUploadThumbnail.Load(file, token), token);
+                if (thumbnail is not null && !token.IsCancellationRequested)
+                {
+                    file.SetThumbnail(thumbnail);
+                }
+            }
+            finally
+            {
+                thumbnailGate.Release();
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+    }
+
+    private async Task UploadQueuedFileAsync(FileUploadItem file, FileUploadHandler upload, CancellationToken token)
+    {
         try
         {
             // 排队时也可取消，整批被删除后无需等其他批次上传结束。
@@ -342,10 +389,6 @@ public class FileUpload : Control
             {
                 file.SetState(FileUploadState.Failed, exception);
             }
-        }
-        finally
-        {
-            cancellations.Remove(file);
         }
     }
 

@@ -84,6 +84,7 @@
                                             CornerRadius="6">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="Auto" />
@@ -94,14 +95,28 @@
                                                 <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
 
-                                            <TextBlock FontWeight="SemiBold"
+                                            <Border x:Name="ThumbnailFrame"
+                                                    Grid.RowSpan="3"
+                                                    Width="46"
+                                                    Height="46"
+                                                    Margin="0,0,9,0"
+                                                    VerticalAlignment="Center"
+                                                    Background="#F4F8F6"
+                                                    CornerRadius="5">
+                                                <Image x:Name="FileThumbnail"
+                                                       Margin="1"
+                                                       Source="{Binding Thumbnail}"
+                                                       Stretch="Uniform" />
+                                            </Border>
+                                            <TextBlock Grid.Column="1"
+                                                       FontWeight="SemiBold"
                                                        Text="{Binding Name}"
                                                        TextTrimming="CharacterEllipsis"
                                                        ToolTip="{Binding Name}" />
-                                            <TextBlock Grid.Column="1"
+                                            <TextBlock Grid.Column="2"
                                                        Margin="8,0,0,0"
                                                        Text="{Binding SizeText}" />
-                                            <Button Grid.Column="2"
+                                            <Button Grid.Column="3"
                                                     Grid.RowSpan="3"
                                                     Margin="10,0,0,0"
                                                     Padding="8,3"
@@ -111,6 +126,7 @@
                                                     CommandParameter="{Binding}"
                                                     Content="删除" />
                                             <ProgressBar Grid.Row="1"
+                                                         Grid.Column="1"
                                                          Grid.ColumnSpan="2"
                                                          Height="5"
                                                          Margin="0,6,0,4"
@@ -120,14 +136,20 @@
                                                          Minimum="0"
                                                          Value="{Binding Progress, Mode=OneWay}" />
                                             <TextBlock Grid.Row="2"
+                                                       Grid.Column="1"
                                                        Text="{Binding StatusText}" />
                                             <TextBlock Grid.Row="2"
-                                                       Grid.Column="1"
+                                                       Grid.Column="2"
                                                        Margin="8,0,0,0"
                                                        HorizontalAlignment="Right"
                                                        Text="{Binding Progress, StringFormat={}{0}%}" />
                                         </Grid>
                                     </Border>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Thumbnail}" Value="{x:Null}">
+                                            <Setter TargetName="ThumbnailFrame" Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
