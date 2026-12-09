@@ -21,6 +21,9 @@
   <data name="DemoCheckBoxGroup" xml:space="preserve"><value>Checkbox</value></data>
   <data name="DemoCheckBoxLabel" xml:space="preserve"><value>Enable notifications</value></data>
   <data name="DemoSliderGroup" xml:space="preserve"><value>Slider</value></data>
+  <data name="DemoRollingNumberPage" xml:space="preserve"><value>Rolling number</value></data>
+  <data name="DemoRollingDecrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="DemoRollingIncrease" xml:space="preserve"><value>Increase</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>Floating label inputs</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>Phone number</value></data>
   <data name="DemoCode" xml:space="preserve"><value>Code</value></data>

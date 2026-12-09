@@ -123,5 +123,8 @@
         <TabItem Header="{localization:LocalizedText DemoButtonsPage}">
             <samples:ButtonControlsSampleView />
         </TabItem>
+        <TabItem Header="{localization:LocalizedText DemoRollingNumberPage}">
+            <samples:RollingNumberSampleView />
+        </TabItem>
     </TabControl>
 </Window>

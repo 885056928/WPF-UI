@@ -21,6 +21,9 @@
   <data name="DemoCheckBoxGroup" xml:space="preserve"><value>勾选框</value></data>
   <data name="DemoCheckBoxLabel" xml:space="preserve"><value>启用通知</value></data>
   <data name="DemoSliderGroup" xml:space="preserve"><value>滑块</value></data>
+  <data name="DemoRollingNumberPage" xml:space="preserve"><value>数字滚动标签</value></data>
+  <data name="DemoRollingDecrease" xml:space="preserve"><value>减少</value></data>
+  <data name="DemoRollingIncrease" xml:space="preserve"><value>增加</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>

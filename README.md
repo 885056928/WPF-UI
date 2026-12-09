@@ -187,6 +187,17 @@ themeResources.Theme = WpfUiTheme.Light;
 
 `Value` 支持双向绑定，并在操作时立即更新。气泡显示动画中的数值，最多保留两位小数。方向键可调整滑块数值。
 
+### 数字滚动标签（RollingNumberLabel）
+
+`RollingNumberLabel` 的 `Value` 接收有符号 64 位整数，可绑定到 ViewModel。数值改变时，各位数字沿纵向滚动，用 500 毫秒的三次缓出曲线逐渐减速，并停在目标值。连续更新时，从当前滚动位置继续。
+
+```xml
+<controls:RollingNumberLabel xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                             Value="{Binding TotalCount}" />
+```
+
+在 Demo 左侧选择 **数字滚动标签**，点击 **增加** 或 **减少** 可观察滚动方向和减速效果。
+
 ## 按钮控件演示
 
 在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。
