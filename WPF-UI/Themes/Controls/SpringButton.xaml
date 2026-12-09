@@ -1,12 +1,13 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:WpfControls.Controls">
+                    xmlns:controls="clr-namespace:WpfControls.Controls"
+                    xmlns:theming="clr-namespace:WpfControls.Theming">
 
     <Style TargetType="{x:Type controls:SpringButton}">
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="Padding" Value="14,8" />
-        <Setter Property="Background" Value="#386C66" />
-        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
+        <Setter Property="Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=OnAction}}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -72,18 +73,18 @@
                     <Condition Property="IsEnabled" Value="True" />
                     <Condition Property="IsMouseOver" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="#417D75" />
+                <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=ActionHover}}" />
                 <Setter Property="Cursor" Value="Hand" />
             </MultiTrigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter Property="Background" Value="#28544E" />
+                <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=ActionPressed}}" />
             </Trigger>
             <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Focus}}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
-                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Panel}}" />
+                <Setter Property="Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=DisabledText}}" />
             </Trigger>
         </Style.Triggers>
     </Style>

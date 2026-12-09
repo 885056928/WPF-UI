@@ -2,7 +2,9 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
-             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+             xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <UserControl.Resources>
         <Style x:Key="GroupTitleStyle" TargetType="{x:Type TextBlock}">
@@ -16,7 +18,7 @@
             <!-- 细线和上下留白合用原来的组间距。 -->
             <Setter Property="Height" Value="1" />
             <Setter Property="Margin" Value="0,4,0,5" />
-            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+            <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
             <Setter Property="SnapsToDevicePixels" Value="True" />
         </Style>
 

@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theming="clr-namespace:WpfControls.Theming">
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Window}" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Surface}" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Panel}" Color="#F0F1F2" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}" Color="#202624" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}" Color="#70695C" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=DisabledText}" Color="#767979" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}" Color="#D9E1DE" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=InputBorder}" Color="#D4CFBA" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Border}" Color="#8AABA2" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Accent}" Color="#386C66" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Focus}" Color="#276C9B" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Hover}" Color="#E8F2EE" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=PressedSurface}" Color="#DFEFE9" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}" Color="#386C66" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=ActionHover}" Color="#417D75" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=ActionPressed}" Color="#28544E" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=OnAction}" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Range}" Color="#D7E9E2" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=RangePreview}" Color="#EAF4EF" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=RangeEndpoint}" Color="#28634F" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Today}" Color="#A36153" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=UploadSurface}" Color="#F4F8F6" />
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Danger}" Color="#9A3027" />
+</ResourceDictionary>

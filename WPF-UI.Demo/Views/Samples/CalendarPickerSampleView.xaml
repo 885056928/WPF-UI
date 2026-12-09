@@ -2,6 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+             xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}"
              xml:lang="zh-CN">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">

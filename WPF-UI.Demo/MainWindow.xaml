@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
         xmlns:viewModels="clr-namespace:WpfControls.Demo.ViewModels"
+        xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
         Title="WPF 控件库演示"
         Icon="Assets/DemoIcon.ico"
         Width="720"
@@ -10,7 +11,8 @@
         MinWidth="540"
         MinHeight="240"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+        Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Window}}"
+        Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <!-- 用页签管理演示页实例，切换侧边菜单时可保留各页的输入和绑定状态。 -->
     <TabControl TabStripPlacement="Left" AutomationProperties.Name="控件菜单">
@@ -22,15 +24,27 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
-                            BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                    <Border Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Panel}}"
+                            BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}"
                             BorderThickness="0,0,1,0">
-                        <ScrollViewer Padding="12"
-                                      Focusable="False"
-                                      HorizontalScrollBarVisibility="Disabled"
-                                      VerticalScrollBarVisibility="Auto">
-                            <TabPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
-                        </ScrollViewer>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,12">
+                                <TextBlock Margin="0,0,0,6" FontWeight="SemiBold" Text="主题" />
+                                <ComboBox x:Name="ThemeSelector"
+                                          AutomationProperties.Name="主题"
+                                          SelectedValue="{Binding SelectedTheme, Mode=TwoWay}"
+                                          SelectedValuePath="Tag">
+                                    <ComboBoxItem Content="明亮" Tag="{x:Static theming:WpfUiTheme.Light}" />
+                                    <ComboBoxItem Content="暗夜工业灰" Tag="{x:Static theming:WpfUiTheme.IndustrialDark}" />
+                                </ComboBox>
+                            </StackPanel>
+                            <ScrollViewer Padding="12"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Auto">
+                                <TabPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                            </ScrollViewer>
+                        </DockPanel>
                     </Border>
 
                     <ContentPresenter x:Name="PART_SelectedContentHost"
@@ -56,24 +70,24 @@
                                                   ContentSource="Header"
                                                   RecognizesAccessKey="True"
                                                   TextElement.FontSize="14"
-                                                  TextElement.Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                                                  TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}" />
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="MenuItemBorder" Property="Background"
-                                            Value="{DynamicResource {x:Static SystemColors.ControlLightLightBrushKey}}" />
+                                            Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Hover}}" />
                                 </Trigger>
 
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter TargetName="MenuItemBorder" Property="Background"
-                                            Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                            Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Action}}" />
                                     <Setter TargetName="MenuHeader" Property="TextElement.Foreground"
-                                            Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                                            Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=OnAction}}" />
                                 </Trigger>
 
                                 <Trigger Property="IsKeyboardFocused" Value="True">
                                     <Setter TargetName="MenuItemBorder" Property="BorderBrush"
-                                            Value="{DynamicResource {x:Static SystemColors.ControlDarkDarkBrushKey}}" />
+                                            Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Focus}}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
