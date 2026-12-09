@@ -5,6 +5,13 @@
              xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
 
     <UserControl.Resources>
+        <Style x:Key="GroupTitleStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+        </Style>
+
         <x:Array x:Key="Cities" Type="{x:Type system:String}">
             <system:String>北京 Beijing</system:String>
             <system:String>南京 Nanjing</system:String>
@@ -20,13 +27,31 @@
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,16" MaxWidth="360">
-            <controls:FloatingLabelTextBox Label="手机号" Text="138 0013 8000" />
-            <controls:FloatingLabelTextBox Margin="0,10,0,0" Label="验证码" />
-            <controls:FloatingLabelPasswordBox Margin="0,10,0,0" Label="密码" />
-            <controls:SearchBox Margin="0,10,0,0" Label="搜索城市" SuggestionsSource="{StaticResource Cities}" />
-            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap"
-                       Text="试试输入「京」或「sh」。点击建议，或用 ↑ ↓ 选中后按 Enter。" />
+        <StackPanel Margin="16,12" MaxWidth="360">
+            <StackPanel>
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="浮动标签输入框" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <controls:FloatingLabelTextBox Label="手机号" Text="138 0013 8000" />
+                    <controls:FloatingLabelTextBox Grid.Column="2" Label="验证码" />
+                </Grid>
+            </StackPanel>
+
+            <StackPanel Margin="0,10,0,0">
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="密码输入框" />
+                <controls:FloatingLabelPasswordBox Label="密码" />
+            </StackPanel>
+
+            <StackPanel Margin="0,10,0,0">
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="搜索框" />
+                <controls:SearchBox Label="搜索城市" SuggestionsSource="{StaticResource Cities}" />
+                <TextBlock Margin="0,5,0,0" TextWrapping="Wrap"
+                           Text="试试输入「京」或「sh」。点击建议，或用 ↑ ↓ 选中后按 Enter。" />
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
