@@ -140,12 +140,14 @@
                         <Grid x:Name="ScaleArea" Height="22" Margin="0,0,0,-26"
                               VerticalAlignment="Bottom" IsHitTestVisible="False">
                             <!-- 滑钮圆心离轨道两端各半个滑钮宽度，刻度也按这段实际行程排布。 -->
-                            <TickBar x:Name="ScaleTicks" Placement="Bottom" Height="6" VerticalAlignment="Top"
-                                     ReservedSpace="{Binding ActualWidth, ElementName=SliderThumb}"
-                                     Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
-                                     Ticks="{TemplateBinding Ticks}" TickFrequency="{TemplateBinding TickFrequency}"
-                                     IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
-                                     Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}" />
+                            <controls:AnimatedSliderTickBar x:Name="ScaleTicks" Placement="Bottom" Height="6" VerticalAlignment="Top"
+                                                            ReservedSpace="{Binding ActualWidth, ElementName=SliderThumb}"
+                                                            Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                                            Ticks="{TemplateBinding Ticks}" TickFrequency="{TemplateBinding TickFrequency}"
+                                                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                                                            DisplayValue="{Binding DisplayValue, RelativeSource={RelativeSource TemplatedParent}}"
+                                                            Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}"
+                                                            HighlightBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Accent}}" />
                             <TextBlock x:Name="MinimumValue" Style="{StaticResource ScaleLabelStyle}"
                                        HorizontalAlignment="Left" Margin="-19,0,0,0"
                                        Text="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:G}}" />
