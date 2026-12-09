@@ -61,3 +61,19 @@ dotnet run --project .\WpfControls.Demo\WpfControls.Demo.csproj
 - Enter 或移出焦点时提交输入。超出范围的数值取相应的边界值。
 - 空白、无法解析或非有限的输入会恢复为当前值。编辑中可用 Esc 恢复；按钮和 ↑ / ↓ 会在输入的数值上步进。
 - 自定义模板可提供 `PART_TextBox`（`TextBox`）、`PART_DecreaseButton` 和 `PART_IncreaseButton`（`ButtonBase`），以保留相应交互。将步进按钮设为 `Focusable="False"`，可保留输入焦点，并在一次步进中直接提交最终值。
+
+### FloatingLabelTextBox
+
+带浮动标签的文本输入框。设置 `Label` 指定字段名称，使用原生 `Text` 属性读写或绑定文本。
+
+```xml
+<controls:FloatingLabelTextBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                               Label="姓名"
+                               Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+```
+
+- 文本为空且失焦时，标签显示在输入框内。
+- 聚焦或文本非空时，标签缩小并移到输入框上方。清空文本并移出焦点后，标签回到框内。
+- `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
+
+在演示程序的 **FloatingLabelTextBox** 页签，可以分别尝试空输入框和已有内容的输入框。

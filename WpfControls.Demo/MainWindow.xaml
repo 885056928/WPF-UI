@@ -17,5 +17,8 @@
                 </samples:NumericUpDownSampleView.DataContext>
             </samples:NumericUpDownSampleView>
         </TabItem>
+        <TabItem Header="FloatingLabelTextBox">
+            <samples:FloatingLabelTextBoxSampleView />
+        </TabItem>
     </TabControl>
 </Window>
