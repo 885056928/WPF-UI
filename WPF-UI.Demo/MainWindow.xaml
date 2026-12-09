@@ -91,5 +91,8 @@
         <TabItem Header="浮动标签输入框">
             <samples:FloatingLabelTextBoxSampleView />
         </TabItem>
+        <TabItem Header="密码输入框">
+            <samples:FloatingLabelPasswordBoxSampleView />
+        </TabItem>
     </TabControl>
 </Window>

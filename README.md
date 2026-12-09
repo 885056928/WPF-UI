@@ -77,3 +77,18 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
 
 在演示程序左侧选择 **浮动标签输入框**，可以分别尝试空输入框和已有内容的输入框。
+
+### FloatingLabelPasswordBox
+
+带浮动标签的密码输入框，与 `FloatingLabelTextBox` 共用圆角描边和标签动画。输入时默认遮挡，按右侧的 **显示** 或 **隐藏** 按钮切换，切换后可继续编辑。
+
+```xml
+<controls:FloatingLabelPasswordBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                                   Label="密码" />
+```
+
+- `Password` 用于读取或设置密码，`PasswordChanged` 通知内容变化。
+- `SecurePassword` 返回原生密码的副本，调用方负责释放。读取 `Password` 会创建明文字符串。
+- 重新隐藏、控件从界面移除或更换模板时，明文编辑器会清空，密码值仍保留。
+
+在演示程序左侧选择 **密码输入框**，可尝试遮挡输入、显示和重新隐藏。
