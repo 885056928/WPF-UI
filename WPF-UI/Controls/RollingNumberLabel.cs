@@ -10,7 +10,7 @@ using System.Windows.Media.Animation;
 namespace WpfControls.Controls;
 
 /// <summary>
-/// 数值改变时让数字沿纵向滚动的整数标签。
+/// 数值改变时让数字沿纵向滚动的标签。
 /// </summary>
 [TemplatePart(Name = DigitsPartName, Type = typeof(StackPanel))]
 public class RollingNumberLabel : Control
@@ -25,7 +25,16 @@ public class RollingNumberLabel : Control
 
     public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
         nameof(Value), typeof(long), typeof(RollingNumberLabel), new FrameworkPropertyMetadata(
-            0L, static (sender, e) => ((RollingNumberLabel)sender).UpdateValue((long)e.OldValue, animate: true)));
+            0L, static (sender, _) => ((RollingNumberLabel)sender).UpdateValue(animate: true)));
+
+    public static readonly DependencyProperty DecimalValueProperty = DependencyProperty.Register(
+        nameof(DecimalValue), typeof(decimal?), typeof(RollingNumberLabel), new FrameworkPropertyMetadata(
+            null, static (sender, _) => ((RollingNumberLabel)sender).UpdateValue(animate: true)));
+
+    public static readonly DependencyProperty DecimalPlacesProperty = DependencyProperty.Register(
+        nameof(DecimalPlaces), typeof(int), typeof(RollingNumberLabel), new FrameworkPropertyMetadata(
+            0, static (sender, _) => ((RollingNumberLabel)sender).UpdateValue(animate: false)),
+        static value => (int)value is >= 0 and <= 28);
 
     private static readonly DependencyProperty RollProgressProperty = DependencyProperty.Register(
         "RollProgress", typeof(double), typeof(RollingNumberLabel), new PropertyMetadata(
@@ -34,15 +43,36 @@ public class RollingNumberLabel : Control
     private readonly List<DigitColumn> columns = [];
     private StackPanel? digitsHost;
     private TextBlock? sign;
+    private TextBlock? decimalSeparator;
+    private decimal targetValue;
+    private string? targetText;
     private int targetDigitCount;
 
     /// <summary>
-    /// 标签滚动到的目标整数。
+    /// 未设置 DecimalValue 时使用的目标整数。
     /// </summary>
     public long Value
     {
         get => (long)GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
+    }
+
+    /// <summary>
+    /// 可选的目标小数，清空后使用 Value。
+    /// </summary>
+    public decimal? DecimalValue
+    {
+        get => (decimal?)GetValue(DecimalValueProperty);
+        set => SetValue(DecimalValueProperty, value);
+    }
+
+    /// <summary>
+    /// 保留的小数位数，范围为 0 至 28，默认为 0。
+    /// </summary>
+    public int DecimalPlaces
+    {
+        get => (int)GetValue(DecimalPlacesProperty);
+        set => SetValue(DecimalPlacesProperty, value);
     }
 
     public override void OnApplyTemplate()
@@ -52,13 +82,16 @@ public class RollingNumberLabel : Control
         digitsHost = GetTemplateChild(DigitsPartName) as StackPanel;
         columns.Clear();
         sign = null;
+        decimalSeparator = null;
         if (digitsHost is not null)
         {
             sign = new TextBlock();
+            decimalSeparator = new TextBlock();
             digitsHost.Children.Add(sign);
+            digitsHost.Children.Add(decimalSeparator);
         }
 
-        UpdateValue(Value, animate: false);
+        UpdateValue(animate: false);
     }
 
     protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
@@ -66,34 +99,49 @@ public class RollingNumberLabel : Control
         base.OnPropertyChanged(e);
         if (e.Property == LanguageProperty)
         {
-            UpdateSign();
+            UpdateSeparators();
         }
     }
 
-    private void UpdateSign()
+    private void UpdateSeparators()
     {
-        if (sign is not null)
-        {
-            sign.Text = Language.GetSpecificCulture().NumberFormat.NegativeSign;
-            sign.Visibility = Value < 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-    }
-
-    private void UpdateValue(long previousValue, bool animate)
-    {
-        if (digitsHost is null)
+        if (sign is null || decimalSeparator is null)
         {
             return;
         }
 
+        NumberFormatInfo format = Language.GetSpecificCulture().NumberFormat;
+        sign.Text = format.NegativeSign;
+        sign.Visibility = targetText is ['-', ..] ? Visibility.Visible : Visibility.Collapsed;
+        decimalSeparator.Text = format.NumberDecimalSeparator;
+        decimalSeparator.Visibility = DecimalPlaces > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void UpdateValue(bool animate)
+    {
+        if (digitsHost is null || decimalSeparator is null)
+        {
+            return;
+        }
+
+        decimal previousValue = targetValue;
+        targetValue = DecimalValue ?? Value;
+        int decimalPlaces = DecimalPlaces;
+        string number = targetValue.ToString($"F{decimalPlaces}", CultureInfo.InvariantCulture);
+        if (animate && number == targetText)
+        {
+            return;
+        }
+
+        targetText = number;
         bool shouldRoll = animate && IsLoaded;
         double currentProgress = (double)GetValue(RollProgressProperty);
-        string number = Value.ToString(CultureInfo.InvariantCulture);
-        targetDigitCount = number.Length - (Value < 0 ? 1 : 0);
+        bool hasDecimalPoint = decimalPlaces > 0;
+        targetDigitCount = number.Length - (number[0] == '-' ? 1 : 0) - (hasDecimalPoint ? 1 : 0);
         int previousDigitCount = columns.Count;
-        UpdateSign();
+        UpdateSeparators();
 
-        // 列按个、十、百位保存，位数变化时仍能从右侧各列的当前画面继续。
+        // 从最低位向左维护数字列，增减整数位时保留原有小数列。
         while (columns.Count < targetDigitCount)
         {
             var column = new DigitColumn();
@@ -101,11 +149,20 @@ public class RollingNumberLabel : Control
             digitsHost.Children.Insert(1, column);
         }
 
+        // 分隔符占独立位置，只在位数配置改变时重新布置，不参与数字滚动。
+        int separatorIndex = 1 + columns.Count - decimalPlaces;
+        if (digitsHost.Children.IndexOf(decimalSeparator) != separatorIndex)
+        {
+            digitsHost.Children.Remove(decimalSeparator);
+            digitsHost.Children.Insert(separatorIndex, decimalSeparator);
+        }
+
         for (int index = 0; index < columns.Count; index++)
         {
-            int digit = index < targetDigitCount ? number[^(index + 1)] - '0' : 0;
+            int offset = hasDecimalPoint && index >= decimalPlaces ? index + 2 : index + 1;
+            int digit = index < targetDigitCount ? number[^offset] - '0' : 0;
             bool blankLeadingZero = index >= Math.Min(previousDigitCount, targetDigitCount);
-            columns[index].SetTarget(digit, currentProgress, Value > previousValue, blankLeadingZero);
+            columns[index].SetTarget(digit, currentProgress, targetValue > previousValue, blankLeadingZero);
         }
 
         if (shouldRoll)

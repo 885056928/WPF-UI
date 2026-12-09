@@ -10,7 +10,8 @@
     </UserControl.DataContext>
 
     <StackPanel Margin="20" MaxWidth="360">
-        <controls:RollingNumberLabel Value="{Binding Value}" FontSize="42" HorizontalAlignment="Left" />
+        <controls:RollingNumberLabel DecimalValue="{Binding Value}" DecimalPlaces="2" FontSize="42"
+                                     Width="220" HorizontalAlignment="Left" />
         <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
             <controls:SpringButton Content="{localization:LocalizedText DemoRollingDecrease}" Command="{Binding DecreaseCommand}" />
             <controls:SpringButton Margin="8,0,0,0" Content="{localization:LocalizedText DemoRollingIncrease}" Command="{Binding IncreaseCommand}" />

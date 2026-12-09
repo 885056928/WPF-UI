@@ -189,14 +189,16 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### 数字滚动标签（RollingNumberLabel）
 
-`RollingNumberLabel` 的 `Value` 接收有符号 64 位整数，可绑定到 ViewModel。数值改变时，各位数字沿纵向滚动，用 500 毫秒的三次缓出曲线逐渐减速，并停在目标值。连续更新时，从当前滚动位置继续。
+`RollingNumberLabel` 可绑定整数 `Value` 或小数 `DecimalValue`。设置 `DecimalPlaces` 可保留 0 至 28 位小数，默认 0 位。显示值按位数舍入并补齐末尾的零，`DecimalValue` 为空时使用 `Value`。
 
 ```xml
 <controls:RollingNumberLabel xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
-                             Value="{Binding TotalCount}" />
+                             DecimalValue="{Binding Amount}" DecimalPlaces="2" Width="160" />
 ```
 
-在 Demo 左侧选择 **数字滚动标签**，点击 **增加** 或 **减少** 可观察滚动方向和减速效果。
+数值改变时，数字沿纵向滚动，以 500 毫秒的三次缓出曲线减速到目标值。小数点独立显示，连续更新从当前滚动位置继续。小数显示默认右对齐，指定控件宽度可在整数位进位或缩减时固定小数点的水平位置。
+
+在 Demo 左侧选择 **数字滚动标签**，点击 **增加** 或 **减少** 可试用两位小数滚动。
 
 ## 按钮控件演示
 

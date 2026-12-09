@@ -12,14 +12,14 @@ public class RollingNumberSampleViewModel : INotifyPropertyChanged
         DecreaseCommand = new ChangeNumberCommand(DecreaseValue);
     }
 
-    private const long Step = 17;
-    private long value = 128;
+    private const decimal Step = 17.25m;
+    private decimal value = 128.50m;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     #region 属性
 
-    public long Value
+    public decimal Value
     {
         get => value;
         private set
