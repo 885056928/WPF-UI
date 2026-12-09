@@ -31,10 +31,20 @@ internal sealed class CalendarRangeMarkConverter : IMultiValueConverter
             return CalendarRangeMark.None;
         }
 
+        int month = date.Year * 12 + date.Month;
+        int? peerMonth = values[5] is DateTime peerDate ? peerDate.Year * 12 + peerDate.Month : null;
+        if (month == peerMonth)
+        {
+            // 相邻日历会在灰色单元重复列出部分日期，仅在对应月份内着色。
+            return CalendarRangeMark.None;
+        }
+
         // 范围跨越一周时，在每行左右两端收圆角，不逐日创建选中记录。
         DayOfWeek lastDayOfWeek = (DayOfWeek)(((int)firstDayOfWeek + 6) % 7);
-        bool startsBand = date.Date == range.StartDate || date.DayOfWeek == firstDayOfWeek;
-        bool endsBand = date.Date == range.EndDate || date.DayOfWeek == lastDayOfWeek;
+        bool startsBand = date.Date == range.StartDate || date.DayOfWeek == firstDayOfWeek ||
+            (peerMonth == month - 1 && date.Day == 1);
+        bool endsBand = date.Date == range.EndDate || date.DayOfWeek == lastDayOfWeek ||
+            (peerMonth == month + 1 && date.Day == DateTime.DaysInMonth(date.Year, date.Month));
 
         if (startsBand)
         {

@@ -29,6 +29,7 @@ public readonly record struct DateRange
 /// <summary>
 /// 在日历上选取两天，得到包含两个端点的日期范围。
 /// </summary>
+[TemplatePart(Name = NextCalendarPartName, Type = typeof(Calendar))]
 public class DateRangePicker : CalendarPickerBase
 {
     static DateRangePicker()
@@ -40,6 +41,12 @@ public class DateRangePicker : CalendarPickerBase
     {
         UpdateDisplayText();
     }
+
+    private const string NextCalendarPartName = "PART_NextCalendar";
+    private static readonly DateTime LastPairedStartMonth = new(9999, 11, 1);
+
+    private Calendar? nextCalendar;
+    private bool updatingMonths;
 
     public static readonly DependencyProperty SelectedRangeProperty = DependencyProperty.Register(
         nameof(SelectedRange), typeof(DateRange?), typeof(DateRangePicker),
@@ -70,28 +77,28 @@ public class DateRangePicker : CalendarPickerBase
     {
         if (CalendarPart is not null)
         {
-            CalendarPart.PreviewMouseLeftButtonUp -= OnCalendarMouseUp;
-            CalendarPart.PreviewMouseMove -= OnCalendarMouseMove;
-            CalendarPart.MouseLeave -= OnCalendarMouseLeave;
-            CalendarPart.DisplayDateChanged -= OnCalendarViewChanged;
-            CalendarPart.DisplayModeChanged -= OnCalendarViewChanged;
-            CalendarPart.PreviewKeyDown -= OnCalendarKeyDown;
-            CalendarPart.RemoveHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick));
+            DetachCalendar(CalendarPart);
+        }
+
+        if (nextCalendar is not null)
+        {
+            DetachCalendar(nextCalendar);
+            nextCalendar.RemoveHandler(Mouse.PreviewMouseUpEvent, new MouseButtonEventHandler(OnCalendarPreviewMouseUp));
         }
 
         base.OnApplyTemplate();
+        nextCalendar = GetTemplateChild(NextCalendarPartName) as Calendar;
         ClearValue(PreviewEndDatePropertyKey);
 
         if (CalendarPart is not null)
         {
-            // 按明确的日期激活处理，方向键移动焦点不会误选范围终点。
-            CalendarPart.PreviewMouseLeftButtonUp += OnCalendarMouseUp;
-            CalendarPart.PreviewMouseMove += OnCalendarMouseMove;
-            CalendarPart.MouseLeave += OnCalendarMouseLeave;
-            CalendarPart.DisplayDateChanged += OnCalendarViewChanged;
-            CalendarPart.DisplayModeChanged += OnCalendarViewChanged;
-            CalendarPart.PreviewKeyDown += OnCalendarKeyDown;
-            CalendarPart.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick), true);
+            AttachCalendar(CalendarPart);
+        }
+
+        if (nextCalendar is not null)
+        {
+            AttachCalendar(nextCalendar);
+            nextCalendar.AddHandler(Mouse.PreviewMouseUpEvent, new MouseButtonEventHandler(OnCalendarPreviewMouseUp), true);
         }
 
         if (IsDropDownOpen)
@@ -109,8 +116,17 @@ public class DateRangePicker : CalendarPickerBase
         }
 
         DateTime date = SelectedRange?.StartDate ?? DateTime.Today;
-        calendar.SetCurrentValue(Calendar.DisplayDateProperty, date);
-        calendar.SetCurrentValue(Calendar.SelectedDateProperty, calendar.BlackoutDates.Contains(date) ? (DateTime?)null : date);
+        if (nextCalendar is null)
+        {
+            calendar.SetCurrentValue(Calendar.DisplayDateProperty, date);
+            SetCalendarSelection(calendar, date);
+            return;
+        }
+
+        nextCalendar.SetCurrentValue(Calendar.DisplayModeProperty, CalendarMode.Month);
+        ShowMonthPair(date);
+        SetCalendarSelection(nextCalendar, ShowsMonth(nextCalendar, date) ? date : nextCalendar.DisplayDate);
+        SetCalendarSelection(calendar, ShowsMonth(calendar, date) ? date : calendar.DisplayDate);
     }
 
     protected override void OnDropDownClosed()
@@ -120,9 +136,32 @@ public class DateRangePicker : CalendarPickerBase
         ClearValue(PreviewEndDatePropertyKey);
     }
 
+    private void AttachCalendar(Calendar calendar)
+    {
+        // 按明确的日期激活处理，方向键移动焦点不会误选范围终点。
+        calendar.PreviewMouseLeftButtonUp += OnCalendarMouseUp;
+        calendar.PreviewMouseMove += OnCalendarMouseMove;
+        calendar.MouseLeave += OnCalendarMouseLeave;
+        calendar.DisplayDateChanged += OnCalendarDisplayDateChanged;
+        calendar.DisplayModeChanged += OnCalendarDisplayModeChanged;
+        calendar.PreviewKeyDown += OnCalendarKeyDown;
+        calendar.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick), true);
+    }
+
+    private void DetachCalendar(Calendar calendar)
+    {
+        calendar.PreviewMouseLeftButtonUp -= OnCalendarMouseUp;
+        calendar.PreviewMouseMove -= OnCalendarMouseMove;
+        calendar.MouseLeave -= OnCalendarMouseLeave;
+        calendar.DisplayDateChanged -= OnCalendarDisplayDateChanged;
+        calendar.DisplayModeChanged -= OnCalendarDisplayModeChanged;
+        calendar.PreviewKeyDown -= OnCalendarKeyDown;
+        calendar.RemoveHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnCalendarClick));
+    }
+
     private void OnCalendarMouseUp(object sender, MouseButtonEventArgs e)
     {
-        if (CalendarPart is { } calendar && GetActiveDay(e.OriginalSource)?.DataContext is DateTime date)
+        if (sender is Calendar calendar && GetActiveDay(calendar, e.OriginalSource)?.DataContext is DateTime date)
         {
             SelectDay(calendar, date);
             e.Handled = true;
@@ -137,7 +176,7 @@ public class DateRangePicker : CalendarPickerBase
         }
 
         // 预览只影响日历底色，第二次明确点选时才更新绑定值。
-        DateTime? date = GetActiveDay(e.OriginalSource)?.DataContext as DateTime?;
+        DateTime? date = GetActiveDay((Calendar)sender, e.OriginalSource)?.DataContext as DateTime?;
         if (PreviewEndDate != date)
         {
             SetValue(PreviewEndDatePropertyKey, date);
@@ -149,16 +188,63 @@ public class DateRangePicker : CalendarPickerBase
         ClearValue(PreviewEndDatePropertyKey);
     }
 
-    private void OnCalendarViewChanged(object? sender, RoutedEventArgs e)
+    private void OnCalendarDisplayDateChanged(object? sender, CalendarDateChangedEventArgs e)
     {
-        // 翻月或切换年份视图会复用日期单元，丢弃上一个视图的悬停日期。
         ClearValue(PreviewEndDatePropertyKey);
+        if (!IsDropDownOpen || updatingMonths || e.AddedDate is not DateTime date)
+        {
+            return;
+        }
+
+        DateTime month = FirstDayOfMonth(date);
+        DateTime leftMonth = sender == nextCalendar && month > DateTime.MinValue ? month.AddMonths(-1) : month;
+        ShowMonthPair(leftMonth);
+    }
+
+    private void OnCalendarDisplayModeChanged(object? sender, CalendarModeChangedEventArgs e)
+    {
+        // 年月视图切换会复用日期单元，丢弃上一个视图的悬停日期。
+        ClearValue(PreviewEndDatePropertyKey);
+    }
+
+    private void ShowMonthPair(DateTime date)
+    {
+        if (CalendarPart is not { } left || nextCalendar is not { } right)
+        {
+            return;
+        }
+
+        // 到达日期上限时把最后一个月留在右边，保证左右两个月都能显示。
+        DateTime leftMonth = FirstDayOfMonth(date);
+        if (leftMonth > LastPairedStartMonth)
+        {
+            leftMonth = LastPairedStartMonth;
+        }
+
+        DateTime rightMonth = leftMonth.AddMonths(1);
+        updatingMonths = true;
+        try
+        {
+            if (!ShowsMonth(left, leftMonth))
+            {
+                left.SetCurrentValue(Calendar.DisplayDateProperty, leftMonth);
+            }
+
+            if (!ShowsMonth(right, rightMonth))
+            {
+                right.SetCurrentValue(Calendar.DisplayDateProperty, rightMonth);
+            }
+        }
+        finally
+        {
+            updatingMonths = false;
+        }
     }
 
     private void OnCalendarKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key is Key.Enter or Key.Space && CalendarPart is { } calendar &&
-            GetActiveDay(e.OriginalSource)?.DataContext is DateTime date)
+        if (e.Key is Key.Enter or Key.Space && sender is Calendar calendar &&
+            GetActiveDay(calendar, e.OriginalSource)?.DataContext is DateTime date)
         {
             if (!e.IsRepeat)
             {
@@ -172,7 +258,7 @@ public class DateRangePicker : CalendarPickerBase
     private void OnCalendarClick(object sender, RoutedEventArgs e)
     {
         // 自动化触发日期按钮时，原生日历可能已切月并复用了该按钮。
-        if (IsDropDownOpen && CalendarPart is { DisplayMode: CalendarMode.Month, SelectedDate: DateTime date } calendar &&
+        if (IsDropDownOpen && sender is Calendar { DisplayMode: CalendarMode.Month, SelectedDate: DateTime date } calendar &&
             e.OriginalSource is CalendarDayButton)
         {
             SelectDay(calendar, date);
@@ -180,9 +266,9 @@ public class DateRangePicker : CalendarPickerBase
         }
     }
 
-    private CalendarDayButton? GetActiveDay(object source)
+    private CalendarDayButton? GetActiveDay(Calendar calendar, object source)
     {
-        if (!IsDropDownOpen || CalendarPart is not { DisplayMode: CalendarMode.Month } calendar)
+        if (!IsDropDownOpen || calendar.DisplayMode != CalendarMode.Month)
         {
             return null;
         }
@@ -204,16 +290,40 @@ public class DateRangePicker : CalendarPickerBase
         {
             SetCurrentValue(SelectedRangeProperty, new DateRange(start, date));
             CloseDropDown();
+            return;
         }
-        else
+
+        SetValue(PendingStartDatePropertyKey, date.Date);
+        // 若点的是另一侧已经显示的日期，保留这对月份的位置。
+        if (CalendarPart is { } left && ShowsMonth(left, date))
         {
-            SetValue(PendingStartDatePropertyKey, date.Date);
-            calendar.SetCurrentValue(Calendar.SelectedDateProperty, date);
-            if (date.Month != calendar.DisplayDate.Month || date.Year != calendar.DisplayDate.Year)
-            {
-                calendar.SetCurrentValue(Calendar.DisplayDateProperty, date);
-            }
+            calendar = left;
         }
+        else if (nextCalendar is { } right && ShowsMonth(right, date))
+        {
+            calendar = right;
+        }
+        else if (nextCalendar is not null)
+        {
+            ShowMonthPair(date);
+            calendar = ShowsMonth(nextCalendar, date) ? nextCalendar : CalendarPart ?? calendar;
+        }
+        else if (!ShowsMonth(calendar, date))
+        {
+            calendar.SetCurrentValue(Calendar.DisplayDateProperty, date);
+        }
+
+        SetCalendarSelection(calendar, date);
+    }
+
+    private static DateTime FirstDayOfMonth(DateTime date) => new(date.Year, date.Month, 1);
+
+    private static bool ShowsMonth(Calendar calendar, DateTime date) =>
+        calendar.DisplayDate.Year == date.Year && calendar.DisplayDate.Month == date.Month;
+
+    private static void SetCalendarSelection(Calendar calendar, DateTime date)
+    {
+        calendar.SetCurrentValue(Calendar.SelectedDateProperty, calendar.BlackoutDates.Contains(date) ? (DateTime?)null : date);
     }
 
     private void UpdateDisplayText()

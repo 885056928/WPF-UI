@@ -79,6 +79,7 @@
                                     <Binding Path="DataContext.SelectedRange" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                     <Binding Path="FirstDayOfWeek" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                     <Binding Path="DataContext.PreviewEndDate" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
+                                    <Binding Path="Tag" RelativeSource="{RelativeSource AncestorType={x:Type Calendar}}" />
                                 </MultiBinding>
                             </Border.Tag>
                         </Border>
@@ -149,11 +150,26 @@
                                     <TextBlock x:Name="RangeInstruction"
                                                Margin="2,0,2,5"
                                                Text="请选择结束日期" />
-                                    <Calendar x:Name="PART_Calendar"
-                                              AutomationProperties.Name="日期范围日历"
-                                              CalendarDayButtonStyle="{StaticResource DateRangeDayButtonStyle}"
-                                              DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
-                                              SelectionMode="SingleDate" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Calendar x:Name="PART_Calendar"
+                                                  AutomationProperties.Name="日期范围左侧日历"
+                                                  CalendarDayButtonStyle="{StaticResource DateRangeDayButtonStyle}"
+                                                  DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                  SelectionMode="SingleDate"
+                                                  Tag="{Binding DisplayDate, ElementName=PART_NextCalendar}" />
+                                        <Calendar x:Name="PART_NextCalendar"
+                                                  Grid.Column="2"
+                                                  AutomationProperties.Name="日期范围右侧日历"
+                                                  CalendarDayButtonStyle="{StaticResource DateRangeDayButtonStyle}"
+                                                  DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                  SelectionMode="SingleDate"
+                                                  Tag="{Binding DisplayDate, ElementName=PART_Calendar}" />
+                                    </Grid>
                                 </StackPanel>
                             </Border>
                         </Popup>

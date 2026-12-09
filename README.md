@@ -117,7 +117,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 | 控件 | 选择方式 | 双向绑定属性 |
 | --- | --- | --- |
-| `DateRangePicker` | 在同一日历中依次点选两日，自动按日期排序，包含起止日。两次选择同一天可得到单日范围。 | `SelectedRange`（`DateRange?`） |
+| `DateRangePicker` | 并排查看连续两个月，可在任一侧点选起止日。日期自动排序并包含两个端点，两次选择同一天可得到单日范围。 | `SelectedRange`（`DateRange?`） |
 | `DateTimePicker` | 选择日期和时、分、秒，按 **确定** 应用，按 **取消** 保留上次结果。 | `SelectedDateTime`（`DateTime?`） |
 
 ```xml
@@ -127,6 +127,6 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 </StackPanel>
 ```
 
-点选起始日后，将鼠标移到另一日期即可用浅色预览两日之间的范围。鼠标离开日历后只标记起始日，点击第二个日期后确认并更新 `SelectedRange`。已确认的范围会在各周对应的位置连续高亮。关闭尚未选完的范围时，保留上次结果。
+点选起始日后，将鼠标移到任一侧的另一日期即可用浅色预览两日之间的范围。两侧联动翻月，保留已点选的起始日。鼠标离开日历后只标记起始日，点击第二个日期后确认并更新 `SelectedRange`。已确认的范围会在各周对应的位置连续高亮。关闭尚未选完的范围时，保留上次结果。
 
 日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。

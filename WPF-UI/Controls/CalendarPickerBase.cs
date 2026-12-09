@@ -153,11 +153,11 @@ public abstract class CalendarPickerBase : Control
         suppressTriggerReopen = false;
     }
 
-    private void OnCalendarPreviewMouseUp(object sender, MouseButtonEventArgs e)
+    private protected void OnCalendarPreviewMouseUp(object sender, MouseButtonEventArgs e)
     {
         // 等日期按钮处理完鼠标事件再释放剩余捕获，让弹层继续响应其他控件和外部点击。
         if (e.ChangedButton == MouseButton.Left && Mouse.Captured is CalendarItem item &&
-            CalendarPart?.IsAncestorOf(item) == true)
+            sender is Calendar calendar && calendar.IsAncestorOf(item))
         {
             Dispatcher.InvokeAsync(() =>
             {
