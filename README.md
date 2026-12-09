@@ -39,28 +39,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ## 控件清单
 
-### NumericUpDown
-
-可直接输入的数值控件，支持按钮和方向键步进。在演示程序左侧选择 **数值输入框**，可用输入框和滑块验证双向绑定。
-
-```xml
-<controls:NumericUpDown xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
-                        Minimum="-10"
-                        Maximum="10"
-                        SmallChange="0.25"
-                        Value="{Binding Setpoint}" />
-```
-
-| 属性 | 默认值 | 行为 |
-| --- | --- | --- |
-| `Minimum` | `0` | 数值下限。 |
-| `Maximum` | `100` | 数值上限。有效上限至少等于下限。 |
-| `SmallChange` | `1` | 按钮或 ↑ / ↓ 每次调整的步长，可设为非负有限数，支持小数。 |
-| `Value` | `0` | 当前 `double` 数值，受上下限约束。绑定默认双向。 |
-
-- Enter 或移出焦点时提交输入。超出范围的数值取相应的边界值。
-- 空白、无法解析或非有限的输入会恢复为当前值。编辑中可用 Esc 恢复；按钮和 ↑ / ↓ 会在输入的数值上步进。
-- 自定义模板可提供 `PART_TextBox`（`TextBox`）、`PART_DecreaseButton` 和 `PART_IncreaseButton`（`ButtonBase`），以保留相应交互。将步进按钮设为 `Focusable="False"`，可保留输入焦点，并在一次步进中直接提交最终值。
+在演示程序左侧选择 **输入控件**，同一页可体验浮动标签输入框、密码输入框和搜索框。
 
 ### FloatingLabelTextBox
 
@@ -76,7 +55,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - 聚焦或文本非空时，描边变为青绿色，标签平滑缩小并移到上边框的缺口。清空后标签在聚焦期间保持浮起，移出焦点后再平滑放大并回到框内。
 - `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
 
-在演示程序左侧选择 **浮动标签输入框**，可以分别尝试空输入框和已有内容的输入框。
+**输入控件** 页包含空白的验证码输入框和预填的手机号输入框。
 
 ### FloatingLabelPasswordBox
 
@@ -91,7 +70,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - `SecurePassword` 返回原生密码的副本，调用方负责释放。读取 `Password` 会创建明文字符串。
 - 重新隐藏、控件从界面移除或更换模板时，明文编辑器会清空，密码值仍保留。
 
-在演示程序左侧选择 **密码输入框**，可尝试遮挡输入、显示和重新隐藏。
+在 **输入控件** 页可尝试遮挡输入、显示和重新隐藏密码。
 
 ### FileUpload
 
@@ -135,7 +114,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ### 搜索框（SearchBox）
 
-`SearchBox` 在文字左侧显示放大镜，浮动标签与输入文字共用左侧起点。演示程序左侧的 **搜索框** 提供城市名称和英文拼写示例。
+`SearchBox` 在文字左侧显示放大镜，浮动标签与输入文字共用左侧起点。**输入控件** 页提供城市名称和英文拼写示例。
 
 ```xml
 <controls:SearchBox Label="搜索城市"

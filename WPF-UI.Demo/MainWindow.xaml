@@ -81,18 +81,8 @@
             </Style>
         </TabControl.ItemContainerStyle>
 
-        <TabItem Header="数值输入框">
-            <samples:NumericUpDownSampleView>
-                <samples:NumericUpDownSampleView.DataContext>
-                    <viewModels:NumericUpDownSampleViewModel />
-                </samples:NumericUpDownSampleView.DataContext>
-            </samples:NumericUpDownSampleView>
-        </TabItem>
-        <TabItem Header="浮动标签输入框">
-            <samples:FloatingLabelTextBoxSampleView />
-        </TabItem>
-        <TabItem Header="密码输入框">
-            <samples:FloatingLabelPasswordBoxSampleView />
+        <TabItem Header="输入控件">
+            <samples:InputControlsSampleView />
         </TabItem>
         <TabItem Header="拖拽上传">
             <samples:FileUploadSampleView>
@@ -103,9 +93,6 @@
         </TabItem>
         <TabItem Header="日期选择器">
             <samples:CalendarPickerSampleView />
-        </TabItem>
-        <TabItem Header="搜索框">
-            <samples:SearchBoxSampleView />
         </TabItem>
     </TabControl>
 </Window>
