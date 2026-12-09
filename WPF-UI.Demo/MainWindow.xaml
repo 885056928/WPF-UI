@@ -4,6 +4,7 @@
         xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
         xmlns:viewModels="clr-namespace:WpfControls.Demo.ViewModels"
         Title="WPF 控件库演示"
+        Icon="Assets/DemoIcon.ico"
         Width="720"
         Height="420"
         MinWidth="540"
