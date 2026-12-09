@@ -15,6 +15,7 @@
   <data name="DemoUploadPage" xml:space="preserve"><value>拖拽上传</value></data>
   <data name="DemoDatePage" xml:space="preserve"><value>日期选择器</value></data>
   <data name="DemoSpringPage" xml:space="preserve"><value>弹簧按钮</value></data>
+  <data name="DemoElasticSwitchPage" xml:space="preserve"><value>弹性开关</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>
@@ -27,4 +28,6 @@
   <data name="DemoDateRange" xml:space="preserve"><value>日期范围</value></data>
   <data name="DemoDateTime" xml:space="preserve"><value>日期和时间</value></data>
   <data name="DemoSpringHint" xml:space="preserve"><value>用鼠标按住按钮，或聚焦后按住空格键，松开时观察回弹。</value></data>
+  <data name="DemoSwitchOff" xml:space="preserve"><value>已关闭</value></data>
+  <data name="DemoSwitchOn" xml:space="preserve"><value>已开启</value></data>
 </root>

@@ -177,3 +177,15 @@ themeResources.Theme = WpfUiTheme.Light;
 ```
 
 鼠标悬停在可用按钮上时，按钮底色提亮，指针切换为手形。按钮以中心为基准，按下缩到原尺寸的 96%。松手时回弹到 103.5%，再平滑恢复至 100%。缩放只影响按钮外观，布局尺寸保持稳定。
+
+### 弹性开关（ElasticSwitch）
+
+`ElasticSwitch` 继承 WPF `ToggleButton`，默认关闭。`IsChecked` 支持双向绑定，可用鼠标或聚焦后按空格键切换。在 Demo 左侧选择 **弹性开关**，可试用开启和关闭动画。
+
+```xml
+<controls:ElasticSwitch xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                        IsChecked="{Binding NotificationsEnabled}"
+                        AutomationProperties.Name="通知" />
+```
+
+切换时，圆点随移动横向拉长成胶囊形，到达滑轨另一端时恢复为圆形，轻微越过终点再回稳。连续切换时，动画从当前的位置和形状继续。滑轨及圆点配色随主题切换。
