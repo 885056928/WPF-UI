@@ -15,6 +15,23 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WPF-UI.Demo` 设为启动项目。
 
+## 多语言
+
+Demo 默认使用**简体中文**，可在左侧底部的**语言**下拉框切换为 **English**。菜单、控件提示、日历月份及星期、已有上传状态和校验信息会即时更新，当前输入、选中值和主题保持不变。
+
+自己的 WPF 项目可在窗口或应用资源中合并 `WpfUiLanguageDictionary`。控件使用当前语言的内置文案，窗口也可绑定字典的语言资源，以便原生元素使用对应的文化设置。
+
+```csharp
+using WpfControls.Localization;
+
+var languageResources = new WpfUiLanguageDictionary();
+Resources.MergedDictionaries.Add(languageResources);
+SetResourceReference(LanguageProperty, WpfUiLanguageDictionary.LanguageKey);
+languageResources.Language = WpfUiLanguage.English;
+```
+
+业务提供的 `Label`、`Content` 等可用 `{localization:LocalizedText MyLabel}` 绑定自己的资源键，其中 `localization` 指向 `clr-namespace:WpfControls.Localization;assembly=WPF-UI`。构造 `WpfUiLanguageDictionary` 时可传入业务 `.resx` 的 `ResourceManager`，Demo 使用同样的方式加载演示文案。
+
 ## 主题
 
 演示程序默认使用 **明亮**。在左侧菜单底部的 **主题** 下拉框，可切换到深灰色的 **工业灰** 或接近黑色的 **暗夜**。切换时保留当前页面的输入和选中值。

@@ -1,5 +1,7 @@
+using System.Resources;
 using System.Windows;
 using WpfControls.Demo.ViewModels;
+using WpfControls.Localization;
 using WpfControls.Theming;
 
 namespace WpfControls.Demo;
@@ -10,7 +12,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         var themeResources = new WpfUiThemeDictionary();
+        var languageResources = new WpfUiLanguageDictionary(new ResourceManager(
+            "WpfControls.Demo.Localization.DemoStrings", typeof(MainWindow).Assembly));
         Resources.MergedDictionaries.Add(themeResources);
-        DataContext = new MainWindowViewModel(themeResources);
+        Resources.MergedDictionaries.Add(languageResources);
+        DataContext = new MainWindowViewModel(themeResources, languageResources);
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,6 +12,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
+using WpfControls.Localization;
 
 namespace WpfControls.Controls;
 
@@ -32,6 +34,8 @@ public class FileUpload : Control
     static FileUpload()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(FileUpload), new FrameworkPropertyMetadata(typeof(FileUpload)));
+        LanguageProperty.OverrideMetadata(typeof(FileUpload), new FrameworkPropertyMetadata(
+            WpfUiLanguageDictionary.DefaultLanguage, static (sender, _) => ((FileUpload)sender).RefreshLocalizedText()));
         CommandManager.RegisterClassCommandBinding(
             typeof(FileUpload),
             new CommandBinding(RemoveFileCommand, OnRemoveFileExecuted));
@@ -74,13 +78,17 @@ public class FileUpload : Control
     public static readonly DependencyProperty IsFileDragOverProperty = IsFileDragOverPropertyKey.DependencyProperty;
 
     public static RoutedUICommand RemoveFileCommand { get; } =
-        new RoutedUICommand("删除文件", nameof(RemoveFileCommand), typeof(FileUpload));
+        new RoutedUICommand(WpfUiLanguageDictionary.GetText("UploadRemoveFile", WpfUiLanguageDictionary.DefaultCulture),
+            nameof(RemoveFileCommand), typeof(FileUpload));
 
     private readonly ObservableCollection<FileUploadItem> files = new();
     private readonly SemaphoreSlim uploadGate = new(1, 1);
     private readonly SemaphoreSlim thumbnailGate = new(1, 1);
     private readonly Dictionary<FileUploadItem, CancellationTokenSource> cancellations = new();
+    private IReadOnlyList<ValidationIssue> validationIssues = [];
     private Button? dropArea;
+
+    private CultureInfo TextCulture => Language.GetEquivalentCulture();
 
     public string AllowedExtensions
     {
@@ -142,14 +150,14 @@ public class FileUpload : Control
         FileUploadHandler? upload = UploadFileAsync;
         if (upload is null)
         {
-            SetValue(ValidationMessagePropertyKey, "请先配置上传处理函数。");
+            SetValidationIssues([new ValidationIssue("UploadHandlerMissing")]);
             return Task.CompletedTask;
         }
 
         var extensions = new HashSet<string>(ParseExtensions(AllowedExtensions), StringComparer.OrdinalIgnoreCase);
         var paths = new HashSet<string>(files.Select(file => file.FullPath), StringComparer.OrdinalIgnoreCase);
         var added = new List<FileUploadItem>();
-        var errors = new List<string>();
+        var errors = new List<ValidationIssue>();
 
         foreach (string filePath in filePaths)
         {
@@ -161,7 +169,7 @@ public class FileUpload : Control
 
             if (!paths.Add(item.FullPath))
             {
-                errors.Add($"{item.Name}：已在上传列表中。");
+                errors.Add(new ValidationIssue("UploadAlreadyListed", item.Name));
                 continue;
             }
 
@@ -170,7 +178,7 @@ public class FileUpload : Control
             added.Add(item);
         }
 
-        SetValue(ValidationMessagePropertyKey, string.Join(Environment.NewLine, errors));
+        SetValidationIssues(errors);
         if (added.Count == 0)
         {
             return Task.CompletedTask;
@@ -208,7 +216,7 @@ public class FileUpload : Control
                 file.SetState(FileUploadState.Canceled, exception);
             }
 
-            SetValue(ValidationMessagePropertyKey, $"{file.Name}：通知上传函数取消时出错。");
+            SetValidationIssues([new ValidationIssue("UploadCancelError", file.Name)]);
         }
     }
 
@@ -217,10 +225,10 @@ public class FileUpload : Control
         string filter = string.Join(";", ParseExtensions(AllowedExtensions).Select(extension => "*" + extension));
         var picker = new OpenFileDialog
         {
-            Title = "选择要上传的文件",
+            Title = WpfUiLanguageDictionary.GetText("UploadChoose", TextCulture),
             CheckFileExists = true,
             Multiselect = true,
-            Filter = $"支持的文件|{filter}"
+            Filter = WpfUiLanguageDictionary.GetText("UploadFilter", TextCulture) + "|" + filter
         };
 
         bool? confirmed;
@@ -231,7 +239,7 @@ public class FileUpload : Control
         }
         catch (Exception exception) when (exception is ExternalException or InvalidOperationException)
         {
-            SetValue(ValidationMessagePropertyKey, "无法打开文件选择窗口。");
+            SetValidationIssues([new ValidationIssue("UploadOpenError")]);
             return;
         }
 
@@ -276,7 +284,7 @@ public class FileUpload : Control
         }
         catch (ExternalException)
         {
-            SetValue(ValidationMessagePropertyKey, "无法读取拖入的文件。");
+            SetValidationIssues([new ValidationIssue("UploadDropError")]);
             return;
         }
 
@@ -292,31 +300,31 @@ public class FileUpload : Control
         return (e.AllowedEffects & DragDropEffects.Copy) != 0 && e.Data.GetDataPresent(DataFormats.FileDrop);
     }
 
-    private FileUploadItem? CreateFileItem(string path, HashSet<string> extensions, List<string> errors)
+    private FileUploadItem? CreateFileItem(string path, HashSet<string> extensions, List<ValidationIssue> errors)
     {
         try
         {
             var file = new FileInfo(path);
             if (!file.Exists)
             {
-                errors.Add($"{file.Name}：文件不存在或无法读取。");
+                errors.Add(new ValidationIssue("UploadFileMissing", file.Name));
             }
             else if (!extensions.Contains(file.Extension))
             {
-                errors.Add($"{file.Name}：文件类型不受支持。");
+                errors.Add(new ValidationIssue("UploadTypeUnsupported", file.Name));
             }
             else if (file.Length > MaxFileSizeBytes)
             {
-                errors.Add($"{file.Name}：超过单文件大小限制。");
+                errors.Add(new ValidationIssue("UploadTooLarge", file.Name));
             }
             else
             {
-                return new FileUploadItem(file);
+                return new FileUploadItem(file, TextCulture);
             }
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            errors.Add("无法读取所选文件的信息。");
+            errors.Add(new ValidationIssue("UploadReadError"));
         }
 
         return null;
@@ -410,7 +418,7 @@ public class FileUpload : Control
             // 等待上传期间的文件大小可能变化，打开后的流必须仍符合入队时的检查。
             if (content.Length != file.SizeBytes)
             {
-                throw new IOException("文件大小在等待期间已变化，请重新选择。");
+                throw new IOException(WpfUiLanguageDictionary.GetText("UploadSizeChanged", file.Culture));
             }
 
             await upload(file, content, progress, token);
@@ -454,8 +462,39 @@ public class FileUpload : Control
 
     private void UpdateRulesText()
     {
-        string extensions = string.Join("、", ParseExtensions(AllowedExtensions)
+        CultureInfo culture = TextCulture;
+        string separator = WpfUiLanguageDictionary.GetText("UploadExtensionSeparator", culture);
+        string extensions = string.Join(separator, ParseExtensions(AllowedExtensions)
             .Select(extension => extension[1..].ToUpperInvariant()));
-        SetValue(RulesTextPropertyKey, $"{extensions} · 单文件 ≤ {FileUploadItem.FormatSize(MaxFileSizeBytes)}");
+        SetValue(RulesTextPropertyKey, WpfUiLanguageDictionary.FormatText(
+            "UploadRules", culture, extensions, FileUploadItem.FormatSize(MaxFileSizeBytes, culture)));
     }
+
+    private void SetValidationIssues(IReadOnlyList<ValidationIssue> issues)
+    {
+        validationIssues = issues;
+        UpdateValidationText();
+    }
+
+    private void UpdateValidationText()
+    {
+        CultureInfo culture = TextCulture;
+        SetValue(ValidationMessagePropertyKey, string.Join(Environment.NewLine, validationIssues.Select(issue =>
+            issue.FileName is string fileName
+                ? WpfUiLanguageDictionary.FormatText(issue.Key, culture, fileName)
+                : WpfUiLanguageDictionary.GetText(issue.Key, culture))));
+    }
+
+    private void RefreshLocalizedText()
+    {
+        UpdateRulesText();
+        UpdateValidationText();
+        foreach (var file in files.ToArray())
+        {
+            file.SetCulture(TextCulture);
+        }
+    }
+
+    // 保存错误类型和文件名，换语言时重新生成提示而无需重新读取文件。
+    private readonly record struct ValidationIssue(string Key, string? FileName = null);
 }

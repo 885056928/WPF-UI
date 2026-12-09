@@ -4,6 +4,7 @@
              xmlns:system="clr-namespace:System;assembly=mscorlib"
              xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <UserControl.Resources>
@@ -39,32 +40,32 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="16,12" MaxWidth="360">
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="浮动标签输入框" />
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoFloatingGroup}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="3*" />
                         <ColumnDefinition Width="8" />
                         <ColumnDefinition Width="2*" />
                     </Grid.ColumnDefinitions>
-                    <controls:FloatingLabelTextBox Label="手机号" Text="138 0013 8000" />
-                    <controls:FloatingLabelTextBox Grid.Column="2" Label="验证码" />
+                    <controls:FloatingLabelTextBox Label="{localization:LocalizedText DemoPhone}" Text="138 0013 8000" />
+                    <controls:FloatingLabelTextBox Grid.Column="2" Label="{localization:LocalizedText DemoCode}" />
                 </Grid>
             </StackPanel>
 
             <Border Style="{StaticResource GroupDividerStyle}" />
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="密码输入框" />
-                <controls:FloatingLabelPasswordBox Label="密码" />
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoPasswordGroup}" />
+                <controls:FloatingLabelPasswordBox Label="{localization:LocalizedText DemoPassword}" />
             </StackPanel>
 
             <Border Style="{StaticResource GroupDividerStyle}" />
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="搜索框" />
-                <controls:SearchBox Label="搜索城市" SuggestionsSource="{StaticResource Cities}" />
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSearchGroup}" />
+                <controls:SearchBox Label="{localization:LocalizedText DemoSearchLabel}" SuggestionsSource="{StaticResource Cities}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap"
-                           Text="试试输入「京」或「sh」。点击建议，或用 ↑ ↓ 选中后按 Enter。" />
+                           Text="{localization:LocalizedText DemoSearchHint}" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

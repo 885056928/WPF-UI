@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DemoTitle" xml:space="preserve"><value>WPF 控件库演示</value></data>
+  <data name="DemoNavigation" xml:space="preserve"><value>控件菜单</value></data>
+  <data name="DemoTheme" xml:space="preserve"><value>主题</value></data>
+  <data name="DemoLanguage" xml:space="preserve"><value>语言</value></data>
+  <data name="DemoLight" xml:space="preserve"><value>明亮</value></data>
+  <data name="DemoIndustrial" xml:space="preserve"><value>工业灰</value></data>
+  <data name="DemoNight" xml:space="preserve"><value>暗夜</value></data>
+  <data name="DemoInputPage" xml:space="preserve"><value>输入控件</value></data>
+  <data name="DemoUploadPage" xml:space="preserve"><value>拖拽上传</value></data>
+  <data name="DemoDatePage" xml:space="preserve"><value>日期选择器</value></data>
+  <data name="DemoSpringPage" xml:space="preserve"><value>弹簧按钮</value></data>
+  <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
+  <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
+  <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>
+  <data name="DemoPasswordGroup" xml:space="preserve"><value>密码输入框</value></data>
+  <data name="DemoPassword" xml:space="preserve"><value>密码</value></data>
+  <data name="DemoSearchGroup" xml:space="preserve"><value>搜索框</value></data>
+  <data name="DemoSearchLabel" xml:space="preserve"><value>搜索城市</value></data>
+  <data name="DemoSearchHint" xml:space="preserve"><value>试试输入「京」或「sh」。点击建议，或用 ↑ ↓ 选中后按 Enter。</value></data>
+  <data name="DemoUploadHint" xml:space="preserve"><value>此演示通过读取本地文件展示上传进度。</value></data>
+  <data name="DemoDateRange" xml:space="preserve"><value>日期范围</value></data>
+  <data name="DemoDateTime" xml:space="preserve"><value>日期和时间</value></data>
+  <data name="DemoSpringHint" xml:space="preserve"><value>用鼠标按住按钮，或聚焦后按住空格键，松开时观察回弹。</value></data>
+</root>

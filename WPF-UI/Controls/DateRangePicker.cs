@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using WpfControls.Localization;
 
 namespace WpfControls.Controls;
 
@@ -35,6 +36,8 @@ public class DateRangePicker : CalendarPickerBase
     static DateRangePicker()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(DateRangePicker), new FrameworkPropertyMetadata(typeof(DateRangePicker)));
+        LanguageProperty.OverrideMetadata(typeof(DateRangePicker), new FrameworkPropertyMetadata(
+            WpfUiLanguageDictionary.DefaultLanguage, static (sender, _) => ((DateRangePicker)sender).UpdateDisplayText()));
     }
 
     public DateRangePicker()
@@ -357,6 +360,9 @@ public class DateRangePicker : CalendarPickerBase
 
     private void UpdateDisplayText()
     {
-        SetDisplayText(SelectedRange?.ToString() ?? "请选择日期范围");
+        var culture = Language.GetEquivalentCulture();
+        SetDisplayText(SelectedRange is DateRange range
+            ? WpfUiLanguageDictionary.FormatText("DateRangeFormat", culture, range.StartDate, range.EndDate)
+            : WpfUiLanguageDictionary.GetText("DateRangePrompt", culture));
     }
 }

@@ -1,7 +1,9 @@
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Windows.Media.Imaging;
+using WpfControls.Localization;
 
 namespace WpfControls.Controls;
 
@@ -16,11 +18,12 @@ public enum FileUploadState
 
 public sealed class FileUploadItem : INotifyPropertyChanged
 {
-    internal FileUploadItem(FileInfo file)
+    internal FileUploadItem(FileInfo file, CultureInfo culture)
     {
         Name = file.Name;
         FullPath = file.FullName;
         SizeBytes = file.Length;
+        Culture = culture;
     }
 
     private const long BytesPerKilobyte = 1024;
@@ -31,7 +34,7 @@ public sealed class FileUploadItem : INotifyPropertyChanged
 
     public long SizeBytes { get; }
 
-    public string SizeText => FormatSize(SizeBytes);
+    public string SizeText => FormatSize(SizeBytes, Culture);
 
     public BitmapSource? Thumbnail { get; private set; }
 
@@ -41,16 +44,25 @@ public sealed class FileUploadItem : INotifyPropertyChanged
 
     public Exception? Error { get; private set; }
 
-    public string StatusText => State switch
+    public string StatusText => WpfUiLanguageDictionary.GetText(State switch
     {
-        FileUploadState.Uploading => "上传中",
-        FileUploadState.Completed => "已完成",
-        FileUploadState.Failed => "上传失败",
-        FileUploadState.Canceled => "已取消",
-        _ => "待上传"
-    };
+        FileUploadState.Uploading => "UploadUploading",
+        FileUploadState.Completed => "UploadCompleted",
+        FileUploadState.Failed => "UploadFailed",
+        FileUploadState.Canceled => "UploadCanceled",
+        _ => "UploadPending"
+    }, Culture);
+
+    internal CultureInfo Culture { get; private set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    internal void SetCulture(CultureInfo culture)
+    {
+        Culture = culture;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(StatusText)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SizeText)));
+    }
 
     internal void SetThumbnail(BitmapSource thumbnail)
     {
@@ -77,19 +89,19 @@ public sealed class FileUploadItem : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Error)));
     }
 
-    internal static string FormatSize(long bytes)
+    internal static string FormatSize(long bytes, CultureInfo culture)
     {
         const long bytesPerMegabyte = BytesPerKilobyte * BytesPerKilobyte;
         if (bytes >= bytesPerMegabyte)
         {
-            return $"{(double)bytes / bytesPerMegabyte:0.##} MB";
+            return string.Create(culture, $"{(double)bytes / bytesPerMegabyte:0.##} MB");
         }
 
         if (bytes >= BytesPerKilobyte)
         {
-            return $"{(double)bytes / BytesPerKilobyte:0.##} KB";
+            return string.Create(culture, $"{(double)bytes / BytesPerKilobyte:0.##} KB");
         }
 
-        return $"{bytes} B";
+        return string.Create(culture, $"{bytes} B");
     }
 }

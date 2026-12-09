@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SearchClear" xml:space="preserve"><value>清空搜索</value></data>
+  <data name="SearchSuggestions" xml:space="preserve"><value>搜索建议</value></data>
+  <data name="PasswordShow" xml:space="preserve"><value>显示密码</value></data>
+  <data name="PasswordHide" xml:space="preserve"><value>隐藏密码</value></data>
+  <data name="DateRangePrompt" xml:space="preserve"><value>请选择日期范围</value></data>
+  <data name="DateTimePrompt" xml:space="preserve"><value>请选择日期和时间</value></data>
+  <data name="DateRangeFormat" xml:space="preserve"><value>{0:yyyy-MM-dd} 至 {1:yyyy-MM-dd}</value></data>
+  <data name="CalendarPrevious" xml:space="preserve"><value>上一页</value></data>
+  <data name="CalendarNext" xml:space="preserve"><value>下一页</value></data>
+  <data name="RangeStartPrompt" xml:space="preserve"><value>请选择起始日期</value></data>
+  <data name="RangeEndPrompt" xml:space="preserve"><value>请选择结束日期</value></data>
+  <data name="RangeLeftCalendar" xml:space="preserve"><value>日期范围左侧日历</value></data>
+  <data name="RangeRightCalendar" xml:space="preserve"><value>日期范围右侧日历</value></data>
+  <data name="DateTimeCalendar" xml:space="preserve"><value>日期时间日历</value></data>
+  <data name="HourUnit" xml:space="preserve"><value>时</value></data>
+  <data name="MinuteUnit" xml:space="preserve"><value>分</value></data>
+  <data name="SecondUnit" xml:space="preserve"><value>秒</value></data>
+  <data name="HourName" xml:space="preserve"><value>时</value></data>
+  <data name="MinuteName" xml:space="preserve"><value>分</value></data>
+  <data name="SecondName" xml:space="preserve"><value>秒</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Confirm" xml:space="preserve"><value>确定</value></data>
+  <data name="UploadChoose" xml:space="preserve"><value>选择要上传的文件</value></data>
+  <data name="UploadDrop" xml:space="preserve"><value>拖拽文件到这里，或点击选择</value></data>
+  <data name="UploadRemove" xml:space="preserve"><value>删除</value></data>
+  <data name="UploadRemoveFile" xml:space="preserve"><value>删除文件</value></data>
+  <data name="UploadProgress" xml:space="preserve"><value>上传进度</value></data>
+  <data name="UploadFilter" xml:space="preserve"><value>支持的文件</value></data>
+  <data name="UploadRules" xml:space="preserve"><value>{0} · 单文件 ≤ {1}</value></data>
+  <data name="UploadExtensionSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="UploadPending" xml:space="preserve"><value>待上传</value></data>
+  <data name="UploadUploading" xml:space="preserve"><value>上传中</value></data>
+  <data name="UploadCompleted" xml:space="preserve"><value>已完成</value></data>
+  <data name="UploadFailed" xml:space="preserve"><value>上传失败</value></data>
+  <data name="UploadCanceled" xml:space="preserve"><value>已取消</value></data>
+  <data name="UploadHandlerMissing" xml:space="preserve"><value>请先配置上传处理函数。</value></data>
+  <data name="UploadAlreadyListed" xml:space="preserve"><value>{0}：已在上传列表中。</value></data>
+  <data name="UploadCancelError" xml:space="preserve"><value>{0}：通知上传函数取消时出错。</value></data>
+  <data name="UploadOpenError" xml:space="preserve"><value>无法打开文件选择窗口。</value></data>
+  <data name="UploadDropError" xml:space="preserve"><value>无法读取拖入的文件。</value></data>
+  <data name="UploadFileMissing" xml:space="preserve"><value>{0}：文件不存在或无法读取。</value></data>
+  <data name="UploadTypeUnsupported" xml:space="preserve"><value>{0}：文件类型不受支持。</value></data>
+  <data name="UploadTooLarge" xml:space="preserve"><value>{0}：超过单文件大小限制。</value></data>
+  <data name="UploadReadError" xml:space="preserve"><value>无法读取所选文件的信息。</value></data>
+  <data name="UploadSizeChanged" xml:space="preserve"><value>文件大小在等待期间已变化，请重新选择。</value></data>
+</root>

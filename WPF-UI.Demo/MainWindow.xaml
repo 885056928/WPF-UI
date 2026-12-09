@@ -4,7 +4,9 @@
         xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
         xmlns:viewModels="clr-namespace:WpfControls.Demo.ViewModels"
         xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
-        Title="WPF 控件库演示"
+        xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
+        Title="{localization:LocalizedText DemoTitle}"
+        Language="{DynamicResource {x:Static localization:WpfUiLanguageDictionary.LanguageKey}}"
         Icon="Assets/DemoIcon.ico"
         Width="720"
         Height="420"
@@ -15,7 +17,7 @@
         Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <!-- 用页签管理演示页实例，切换侧边菜单时可保留各页的输入和绑定状态。 -->
-    <TabControl TabStripPlacement="Left" AutomationProperties.Name="控件菜单">
+    <TabControl TabStripPlacement="Left" AutomationProperties.Name="{localization:LocalizedText DemoNavigation}">
         <TabControl.Template>
             <ControlTemplate TargetType="{x:Type TabControl}">
                 <Grid>
@@ -29,14 +31,22 @@
                             BorderThickness="0,0,1,0">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,12">
-                                <TextBlock Margin="0,0,0,6" FontWeight="SemiBold" Text="主题" />
+                                <TextBlock Margin="0,0,0,6" FontWeight="SemiBold" Text="{localization:LocalizedText DemoTheme}" />
                                 <ComboBox x:Name="ThemeSelector"
-                                          AutomationProperties.Name="主题"
+                                          AutomationProperties.Name="{localization:LocalizedText DemoTheme}"
                                           SelectedValue="{Binding SelectedTheme, Mode=TwoWay}"
                                           SelectedValuePath="Tag">
-                                    <ComboBoxItem Content="明亮" Tag="{x:Static theming:WpfUiTheme.Light}" />
-                                    <ComboBoxItem Content="工业灰" Tag="{x:Static theming:WpfUiTheme.IndustrialDark}" />
-                                    <ComboBoxItem Content="暗夜" Tag="{x:Static theming:WpfUiTheme.Night}" />
+                                    <ComboBoxItem Content="{localization:LocalizedText DemoLight}" Tag="{x:Static theming:WpfUiTheme.Light}" />
+                                    <ComboBoxItem Content="{localization:LocalizedText DemoIndustrial}" Tag="{x:Static theming:WpfUiTheme.IndustrialDark}" />
+                                    <ComboBoxItem Content="{localization:LocalizedText DemoNight}" Tag="{x:Static theming:WpfUiTheme.Night}" />
+                                </ComboBox>
+                                <TextBlock Margin="0,10,0,6" FontWeight="SemiBold" Text="{localization:LocalizedText DemoLanguage}" />
+                                <ComboBox x:Name="LanguageSelector"
+                                          AutomationProperties.Name="{localization:LocalizedText DemoLanguage}"
+                                          SelectedValue="{Binding SelectedLanguage, Mode=TwoWay}"
+                                          SelectedValuePath="Tag">
+                                    <ComboBoxItem Content="简体中文" Tag="{x:Static localization:WpfUiLanguage.SimplifiedChinese}" />
+                                    <ComboBoxItem Content="English" Tag="{x:Static localization:WpfUiLanguage.English}" />
                                 </ComboBox>
                             </StackPanel>
                             <ScrollViewer Padding="12"
@@ -97,20 +107,20 @@
             </Style>
         </TabControl.ItemContainerStyle>
 
-        <TabItem Header="输入控件">
+        <TabItem Header="{localization:LocalizedText DemoInputPage}">
             <samples:InputControlsSampleView />
         </TabItem>
-        <TabItem Header="拖拽上传">
+        <TabItem Header="{localization:LocalizedText DemoUploadPage}">
             <samples:FileUploadSampleView>
                 <samples:FileUploadSampleView.DataContext>
                     <viewModels:FileUploadSampleViewModel />
                 </samples:FileUploadSampleView.DataContext>
             </samples:FileUploadSampleView>
         </TabItem>
-        <TabItem Header="日期选择器">
+        <TabItem Header="{localization:LocalizedText DemoDatePage}">
             <samples:CalendarPickerSampleView />
         </TabItem>
-        <TabItem Header="弹簧按钮">
+        <TabItem Header="{localization:LocalizedText DemoSpringPage}">
             <samples:SpringButtonSampleView />
         </TabItem>
     </TabControl>

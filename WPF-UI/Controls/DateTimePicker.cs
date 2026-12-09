@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using WpfControls.Localization;
 
 namespace WpfControls.Controls;
 
@@ -20,6 +21,8 @@ public class DateTimePicker : CalendarPickerBase
     static DateTimePicker()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(DateTimePicker), new FrameworkPropertyMetadata(typeof(DateTimePicker)));
+        LanguageProperty.OverrideMetadata(typeof(DateTimePicker), new FrameworkPropertyMetadata(
+            WpfUiLanguageDictionary.DefaultLanguage, static (sender, _) => ((DateTimePicker)sender).UpdateDisplayText()));
     }
 
     public DateTimePicker()
@@ -127,7 +130,8 @@ public class DateTimePicker : CalendarPickerBase
 
     private void UpdateDisplayText()
     {
-        SetDisplayText(SelectedDateTime?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? "请选择日期和时间");
+        SetDisplayText(SelectedDateTime?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ??
+            WpfUiLanguageDictionary.GetText("DateTimePrompt", Language.GetEquivalentCulture()));
     }
 
     private static string[] CreateTimeOptions(int count)

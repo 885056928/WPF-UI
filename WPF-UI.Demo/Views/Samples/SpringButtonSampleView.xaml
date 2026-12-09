@@ -3,11 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <StackPanel Margin="20" MaxWidth="360">
-        <controls:SpringButton HorizontalAlignment="Left" MinWidth="132" Content="弹簧按钮" />
+        <controls:SpringButton HorizontalAlignment="Left" MinWidth="132" Content="{localization:LocalizedText DemoSpringPage}" />
         <TextBlock Margin="0,12,0,0" TextWrapping="Wrap"
-                   Text="用鼠标按住按钮，或聚焦后按住空格键，松开时观察回弹。" />
+                   Text="{localization:LocalizedText DemoSpringHint}" />
     </StackPanel>
 </UserControl>

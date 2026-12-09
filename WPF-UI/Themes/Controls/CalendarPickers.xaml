@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:WpfControls.Controls"
-                    xmlns:theming="clr-namespace:WpfControls.Theming">
+                    xmlns:theming="clr-namespace:WpfControls.Theming"
+                    xmlns:localization="clr-namespace:WpfControls.Localization">
 
     <controls:CalendarRangeMarkConverter x:Key="CalendarRangeMarkConverter" />
 
@@ -81,7 +82,7 @@
         </Setter>
     </Style>
 
-    <!-- 保留原生日历的部件和交互，统一两种主题的导航位置及配色。 -->
+    <!-- 保留原生日历的部件和交互，统一各主题的导航位置及配色。 -->
     <Style x:Key="CalendarPickerItemStyle" TargetType="{x:Type CalendarItem}">
         <Setter Property="Template">
             <Setter.Value>
@@ -103,13 +104,13 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="28" />
                                 </Grid.ColumnDefinitions>
-                                <Button x:Name="PART_PreviousButton" AutomationProperties.Name="上一页"
+                                <Button x:Name="PART_PreviousButton" AutomationProperties.Name="{localization:LocalizedText CalendarPrevious}"
                                         Style="{StaticResource CalendarHeaderButtonStyle}">
                                     <Path Data="M 6,1 L 1,5 6,9" StrokeThickness="1.4"
                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                                 </Button>
                                 <Button x:Name="PART_HeaderButton" Grid.Column="1" Style="{StaticResource CalendarHeaderButtonStyle}" />
-                                <Button x:Name="PART_NextButton" Grid.Column="2" AutomationProperties.Name="下一页"
+                                <Button x:Name="PART_NextButton" Grid.Column="2" AutomationProperties.Name="{localization:LocalizedText CalendarNext}"
                                         Style="{StaticResource CalendarHeaderButtonStyle}">
                                     <Path Data="M 1,1 L 6,5 1,9" StrokeThickness="1.4"
                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
@@ -319,6 +320,7 @@
     </Style>
 
     <Style TargetType="{x:Type controls:DateRangePicker}">
+        <Setter Property="Language" Value="{DynamicResource {x:Static localization:WpfUiLanguageDictionary.LanguageKey}}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="MinWidth" Value="226" />
         <Setter Property="Template">
@@ -326,7 +328,7 @@
                 <ControlTemplate TargetType="{x:Type controls:DateRangePicker}">
                     <Grid>
                         <Button x:Name="PART_Trigger"
-                                AutomationProperties.Name="选择日期范围"
+                                AutomationProperties.Name="{localization:LocalizedText DateRangePrompt}"
                                 Content="{TemplateBinding DisplayText}"
                                 Style="{StaticResource CalendarPickerTriggerStyle}" />
                         <Popup x:Name="PART_Popup"
@@ -339,23 +341,25 @@
                                 <StackPanel>
                                     <TextBlock x:Name="RangeInstruction"
                                                Margin="2,0,2,5"
-                                               Text="请选择结束日期" />
+                                               Text="{localization:LocalizedText RangeEndPrompt}" />
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="12" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <Calendar x:Name="PART_Calendar"
-                                                  AutomationProperties.Name="日期范围左侧日历"
+                                        <controls:LocalizedCalendar x:Name="PART_Calendar"
+                                                  AutomationProperties.Name="{localization:LocalizedText RangeLeftCalendar}"
+                                                  Language="{TemplateBinding Language}"
                                                   Style="{StaticResource CalendarPickerCalendarStyle}"
                                                   CalendarDayButtonStyle="{StaticResource DateRangeDayButtonStyle}"
                                                   DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                                   SelectionMode="SingleDate"
                                                   Tag="{Binding DisplayDate, ElementName=PART_NextCalendar}" />
-                                        <Calendar x:Name="PART_NextCalendar"
+                                        <controls:LocalizedCalendar x:Name="PART_NextCalendar"
                                                   Grid.Column="2"
-                                                  AutomationProperties.Name="日期范围右侧日历"
+                                                  AutomationProperties.Name="{localization:LocalizedText RangeRightCalendar}"
+                                                  Language="{TemplateBinding Language}"
                                                   Style="{StaticResource CalendarPickerCalendarStyle}"
                                                   CalendarDayButtonStyle="{StaticResource DateRangeDayButtonStyle}"
                                                   DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
@@ -368,7 +372,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="PendingStartDate" Value="{x:Null}">
-                            <Setter TargetName="RangeInstruction" Property="Text" Value="请选择起始日期" />
+                            <Setter TargetName="RangeInstruction" Property="Text" Value="{localization:LocalizedText RangeStartPrompt}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -377,6 +381,7 @@
     </Style>
 
     <Style TargetType="{x:Type controls:DateTimePicker}">
+        <Setter Property="Language" Value="{DynamicResource {x:Static localization:WpfUiLanguageDictionary.LanguageKey}}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="MinWidth" Value="226" />
         <Setter Property="Template">
@@ -384,7 +389,7 @@
                 <ControlTemplate TargetType="{x:Type controls:DateTimePicker}">
                     <Grid>
                         <Button x:Name="PART_Trigger"
-                                AutomationProperties.Name="选择日期和时间"
+                                AutomationProperties.Name="{localization:LocalizedText DateTimePrompt}"
                                 Content="{TemplateBinding DisplayText}"
                                 Style="{StaticResource CalendarPickerTriggerStyle}" />
                         <Popup x:Name="PART_Popup"
@@ -395,8 +400,9 @@
                                StaysOpen="False">
                             <Border Style="{StaticResource CalendarPickerPanelStyle}">
                                 <StackPanel>
-                                    <Calendar x:Name="PART_Calendar"
-                                              AutomationProperties.Name="日期时间日历"
+                                    <controls:LocalizedCalendar x:Name="PART_Calendar"
+                                              AutomationProperties.Name="{localization:LocalizedText DateTimeCalendar}"
+                                              Language="{TemplateBinding Language}"
                                               Style="{StaticResource CalendarPickerCalendarStyle}"
                                               CalendarDayButtonStyle="{StaticResource CalendarPickerDayButtonStyle}"
                                               SelectionMode="SingleDate" />
@@ -404,17 +410,17 @@
                                     <StackPanel Margin="0,8,0,8"
                                                 HorizontalAlignment="Center"
                                                 Orientation="Horizontal">
-                                        <ComboBox x:Name="PART_Hour" AutomationProperties.Name="时" MinWidth="47" MaxDropDownHeight="180" />
-                                        <TextBlock Margin="3,0,7,0" VerticalAlignment="Center" Text="时" />
-                                        <ComboBox x:Name="PART_Minute" AutomationProperties.Name="分" MinWidth="47" MaxDropDownHeight="180" />
-                                        <TextBlock Margin="3,0,7,0" VerticalAlignment="Center" Text="分" />
-                                        <ComboBox x:Name="PART_Second" AutomationProperties.Name="秒" MinWidth="47" MaxDropDownHeight="180" />
-                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="秒" />
+                                        <ComboBox x:Name="PART_Hour" AutomationProperties.Name="{localization:LocalizedText HourName}" MinWidth="47" MaxDropDownHeight="180" />
+                                        <TextBlock Margin="3,0,7,0" VerticalAlignment="Center" Text="{localization:LocalizedText HourUnit}" />
+                                        <ComboBox x:Name="PART_Minute" AutomationProperties.Name="{localization:LocalizedText MinuteName}" MinWidth="47" MaxDropDownHeight="180" />
+                                        <TextBlock Margin="3,0,7,0" VerticalAlignment="Center" Text="{localization:LocalizedText MinuteUnit}" />
+                                        <ComboBox x:Name="PART_Second" AutomationProperties.Name="{localization:LocalizedText SecondName}" MinWidth="47" MaxDropDownHeight="180" />
+                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="{localization:LocalizedText SecondUnit}" />
                                     </StackPanel>
 
                                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                                        <Button x:Name="PART_Cancel" Margin="0,0,8,0" Padding="10,4" Content="取消" />
-                                        <Button x:Name="PART_Confirm" Padding="10,4" Content="确定" />
+                                        <Button x:Name="PART_Cancel" Margin="0,0,8,0" Padding="10,4" Content="{localization:LocalizedText Cancel}" />
+                                        <Button x:Name="PART_Confirm" Padding="10,4" Content="{localization:LocalizedText Confirm}" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>

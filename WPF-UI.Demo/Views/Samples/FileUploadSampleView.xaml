@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="440" Margin="16">
             <TextBlock Margin="0,0,0,10"
-                       Text="此演示通过读取本地文件展示上传进度。"
+                       Text="{localization:LocalizedText DemoUploadHint}"
                        TextWrapping="Wrap" />
             <controls:FileUpload UploadFileAsync="{Binding UploadFileAsync}" />
         </StackPanel>
