@@ -17,7 +17,7 @@
             <ControlTemplate TargetType="{x:Type TabControl}">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="168" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
