@@ -8,14 +8,19 @@ namespace WpfControls.Demo;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    public MainWindow() : this(DemoSettings.FilePath)
     {
+    }
+
+    internal MainWindow(string settingsPath)
+    {
+        DemoSettings settings = DemoSettings.Load(settingsPath);
         InitializeComponent();
-        var themeResources = new WpfUiThemeDictionary();
+        var themeResources = new WpfUiThemeDictionary { Theme = settings.Theme };
         var languageResources = new WpfUiLanguageDictionary(new ResourceManager(
-            "WpfControls.Demo.Localization.DemoStrings", typeof(MainWindow).Assembly));
+            "WpfControls.Demo.Localization.DemoStrings", typeof(MainWindow).Assembly)) { Language = settings.Language };
         Resources.MergedDictionaries.Add(themeResources);
         Resources.MergedDictionaries.Add(languageResources);
-        DataContext = new MainWindowViewModel(themeResources, languageResources);
+        DataContext = new MainWindowViewModel(themeResources, languageResources, settingsPath);
     }
 }
