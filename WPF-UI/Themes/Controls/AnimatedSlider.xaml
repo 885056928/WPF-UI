@@ -104,13 +104,24 @@
     </Style>
 
     <Style TargetType="{x:Type controls:AnimatedSlider}">
-        <Setter Property="MinWidth" Value="118" />
-        <Setter Property="MinHeight" Value="60" />
+        <Setter Property="MinWidth" Value="158" />
+        <Setter Property="MinHeight" Value="86" />
         <Setter Property="IsMoveToPointEnabled" Value="True" />
+        <Setter Property="IsSnapToTickEnabled" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:AnimatedSlider}">
-                    <Grid x:Name="TrackArea" Margin="37,34,37,4" Background="Transparent">
+                    <ControlTemplate.Resources>
+                        <Style x:Key="ScaleLabelStyle" TargetType="{x:Type TextBlock}">
+                            <Setter Property="Width" Value="60" />
+                            <Setter Property="FontSize" Value="11" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                            <Setter Property="VerticalAlignment" Value="Bottom" />
+                            <Setter Property="Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}" />
+                        </Style>
+                    </ControlTemplate.Resources>
+                    <Grid x:Name="TrackArea" Margin="37,34,37,30" Background="Transparent">
                         <Border x:Name="Rail" Height="8" CornerRadius="4" VerticalAlignment="Center" IsHitTestVisible="False"
                                 Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
                         <controls:AnimatedSliderTrack x:Name="PART_Track"
@@ -125,15 +136,69 @@
                                 <Thumb x:Name="SliderThumb" Style="{StaticResource SliderThumbStyle}" />
                             </controls:AnimatedSliderTrack.Thumb>
                         </controls:AnimatedSliderTrack>
+
+                        <Grid x:Name="ScaleArea" Height="22" Margin="0,0,0,-26"
+                              VerticalAlignment="Bottom" IsHitTestVisible="False">
+                            <!-- 滑钮圆心离轨道两端各半个滑钮宽度，刻度也按这段实际行程排布。 -->
+                            <TickBar x:Name="ScaleTicks" Placement="Bottom" Height="6" VerticalAlignment="Top"
+                                     ReservedSpace="{Binding ActualWidth, ElementName=SliderThumb}"
+                                     Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                     Ticks="{TemplateBinding Ticks}" TickFrequency="{TemplateBinding TickFrequency}"
+                                     IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                                     Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}" />
+                            <TextBlock x:Name="MinimumValue" Style="{StaticResource ScaleLabelStyle}"
+                                       HorizontalAlignment="Left" Margin="-19,0,0,0"
+                                       Text="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:G}}" />
+                            <TextBlock x:Name="MaximumValue" Style="{StaticResource ScaleLabelStyle}"
+                                       HorizontalAlignment="Right" Margin="0,0,-19,0"
+                                       Text="{Binding Maximum, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:G}}" />
+                        </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsDirectionReversed" Value="True">
+                            <Setter TargetName="MinimumValue" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="MinimumValue" Property="Margin" Value="0,0,-19,0" />
+                            <Setter TargetName="MaximumValue" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="MaximumValue" Property="Margin" Value="-19,0,0,0" />
+                        </Trigger>
                         <Trigger Property="Orientation" Value="Vertical">
-                            <Setter TargetName="TrackArea" Property="Margin" Value="4,15,102,15" />
+                            <Setter TargetName="TrackArea" Property="Margin" Value="58,15,102,15" />
                             <Setter TargetName="Rail" Property="Height" Value="Auto" />
                             <Setter TargetName="Rail" Property="Width" Value="8" />
                             <Setter TargetName="Rail" Property="HorizontalAlignment" Value="Center" />
                             <Setter TargetName="Rail" Property="VerticalAlignment" Value="Stretch" />
+                            <Setter TargetName="ScaleArea" Property="Height" Value="Auto" />
+                            <Setter TargetName="ScaleArea" Property="Width" Value="54" />
+                            <!-- 竖直刻度放在滑钮左侧，外移后仍不占用轨道的测量宽度。 -->
+                            <Setter TargetName="ScaleArea" Property="Margin" Value="-68,0,14,0" />
+                            <Setter TargetName="ScaleArea" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="ScaleArea" Property="VerticalAlignment" Value="Stretch" />
+                            <Setter TargetName="ScaleTicks" Property="Placement" Value="Left" />
+                            <Setter TargetName="ScaleTicks" Property="Height" Value="Auto" />
+                            <Setter TargetName="ScaleTicks" Property="Width" Value="6" />
+                            <Setter TargetName="ScaleTicks" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="ScaleTicks" Property="VerticalAlignment" Value="Stretch" />
+                            <Setter TargetName="ScaleTicks" Property="ReservedSpace" Value="{Binding ActualHeight, ElementName=SliderThumb}" />
+                            <Setter TargetName="MinimumValue" Property="Width" Value="44" />
+                            <Setter TargetName="MinimumValue" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="MinimumValue" Property="TextAlignment" Value="Right" />
+                            <Setter TargetName="MinimumValue" Property="Margin" Value="0,0,10,4" />
+                            <Setter TargetName="MaximumValue" Property="Width" Value="44" />
+                            <Setter TargetName="MaximumValue" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="MaximumValue" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="MaximumValue" Property="TextAlignment" Value="Right" />
+                            <Setter TargetName="MaximumValue" Property="Margin" Value="0,4,10,0" />
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Orientation" Value="Vertical" />
+                                <Condition Property="IsDirectionReversed" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="MinimumValue" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="MinimumValue" Property="Margin" Value="0,4,10,0" />
+                            <Setter TargetName="MaximumValue" Property="VerticalAlignment" Value="Bottom" />
+                            <Setter TargetName="MaximumValue" Property="Margin" Value="0,0,10,4" />
+                        </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="SliderThumb" Property="BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Focus}}" />
                         </Trigger>
@@ -143,7 +208,7 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="Orientation" Value="Vertical">
-                <Setter Property="MinWidth" Value="128" />
+                <Setter Property="MinWidth" Value="182" />
                 <Setter Property="MinHeight" Value="110" />
             </Trigger>
         </Style.Triggers>

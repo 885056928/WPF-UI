@@ -174,11 +174,14 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ```xml
 <controls:AnimatedSlider xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
-                         Minimum="0" Maximum="100" SmallChange="1" LargeChange="10"
+                         Minimum="0" Maximum="100" TickFrequency="10"
+                         SmallChange="10" LargeChange="10"
                          Value="{Binding Volume}" />
 ```
 
-`Value` 支持双向绑定，并在操作时立即更新。气泡显示动画中的数值，最多保留两位小数。控件支持点击轨道、键盘操作、刻度吸附，以及水平和竖直布局。
+横向轨道下方显示刻度和最小值、最大值，竖直布局时显示在轨道左侧。Demo 的范围为 0 到 100，间隔为 10。用 `TickFrequency` 设置等间隔刻度，或用 `Ticks` 指定刻度值。拖动或点击轨道默认吸附到最近刻度，可通过 `IsSnapToTickEnabled="False"` 关闭吸附。
+
+`Value` 支持双向绑定，并在操作时立即更新。气泡显示动画中的数值，最多保留两位小数。方向键可调整滑块数值。
 
 ## 按钮控件演示
 
