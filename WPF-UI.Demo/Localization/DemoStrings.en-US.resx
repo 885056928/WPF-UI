@@ -14,9 +14,10 @@
   <data name="DemoInputPage" xml:space="preserve"><value>Input controls</value></data>
   <data name="DemoUploadPage" xml:space="preserve"><value>File upload</value></data>
   <data name="DemoDatePage" xml:space="preserve"><value>Date pickers</value></data>
-  <data name="DemoSpringPage" xml:space="preserve"><value>Spring button</value></data>
-  <data name="DemoElasticSwitchPage" xml:space="preserve"><value>Elastic switch</value></data>
-  <data name="DemoRipplePage" xml:space="preserve"><value>Ripple button</value></data>
+  <data name="DemoButtonsPage" xml:space="preserve"><value>Button controls</value></data>
+  <data name="DemoElasticSwitchGroup" xml:space="preserve"><value>Elastic switch</value></data>
+  <data name="DemoSpringGroup" xml:space="preserve"><value>Spring button</value></data>
+  <data name="DemoRippleGroup" xml:space="preserve"><value>Ripple button</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>Floating label inputs</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>Phone number</value></data>
   <data name="DemoCode" xml:space="preserve"><value>Code</value></data>

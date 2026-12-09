@@ -168,9 +168,13 @@ themeResources.Theme = WpfUiTheme.Light;
 - 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。
 - 输入有内容时，点击右侧的 **×** 可清空 `Text` 并收起候选列表，光标留在输入框内。空内容和只读状态会隐藏清空按钮。
 
+## 按钮控件演示
+
+在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮** 和 **波纹按钮** 三组示例。窗口较矮时可在页面内滚动。
+
 ### 弹簧按钮（SpringButton）
 
-`SpringButton` 继承 WPF `Button`，可使用 `Content`、`Click`、`Command` 和 `CommandParameter`。在 Demo 左侧选择 **弹簧按钮**，可用鼠标或空格键试按。
+`SpringButton` 继承 WPF `Button`，可使用 `Content`、`Click`、`Command` 和 `CommandParameter`，支持鼠标或空格键操作。
 
 ```xml
 <controls:SpringButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -182,7 +186,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### 弹性开关（ElasticSwitch）
 
-`ElasticSwitch` 继承 WPF `ToggleButton`，默认关闭。`IsChecked` 支持双向绑定，可用鼠标或聚焦后按空格键切换。在 Demo 左侧选择 **弹性开关**，可试用开启和关闭动画。
+`ElasticSwitch` 继承 WPF `ToggleButton`，默认关闭。`IsChecked` 支持双向绑定，可用鼠标或聚焦后按空格键切换。
 
 ```xml
 <controls:ElasticSwitch xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -194,7 +198,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### 波纹按钮（RippleButton）
 
-鼠标左键按下时，圆形波纹以实际落点为圆心向外扩散，沿按钮圆角裁剪并逐渐淡出。连续点击时，每个波纹从各自的落点播放。在 Demo 左侧选择 **波纹按钮**，可点击按钮两端观察效果。
+鼠标左键按下时，圆形波纹以实际落点为圆心向外扩散，沿按钮圆角裁剪并逐渐淡出。连续点击时，每个波纹从各自的落点播放。可点击按钮两端观察效果。
 
 ```xml
 <controls:RippleButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"

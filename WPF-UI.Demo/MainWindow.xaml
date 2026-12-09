@@ -120,14 +120,8 @@
         <TabItem Header="{localization:LocalizedText DemoDatePage}">
             <samples:CalendarPickerSampleView />
         </TabItem>
-        <TabItem Header="{localization:LocalizedText DemoSpringPage}">
-            <samples:SpringButtonSampleView />
-        </TabItem>
-        <TabItem Header="{localization:LocalizedText DemoElasticSwitchPage}">
-            <samples:ElasticSwitchSampleView />
-        </TabItem>
-        <TabItem Header="{localization:LocalizedText DemoRipplePage}">
-            <samples:RippleButtonSampleView />
+        <TabItem Header="{localization:LocalizedText DemoButtonsPage}">
+            <samples:ButtonControlsSampleView />
         </TabItem>
     </TabControl>
 </Window>
