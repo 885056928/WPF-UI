@@ -24,7 +24,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 | `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
 | `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示主窗口的左侧菜单提供入口。 |
 | `WPF-UI.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
-| `WPF-UI.Demo/Assets/DemoIcon.ico` | Demo 主窗口与 Windows 可执行文件共用的多尺寸图标。 |
+| `WPF-UI.Demo/Assets/DemoIcon.ico` | Demo 主窗口与 Windows 可执行文件共用的多尺寸图标，采用青绿色圆角底和白色 `UI` 字标。 |
 
 演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
 
