@@ -12,6 +12,14 @@
             <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
         </Style>
 
+        <Style x:Key="GroupDividerStyle" TargetType="{x:Type Border}">
+            <!-- 细线和上下留白合用原来的组间距。 -->
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Margin" Value="0,4,0,5" />
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+        </Style>
+
         <x:Array x:Key="Cities" Type="{x:Type system:String}">
             <system:String>北京 Beijing</system:String>
             <system:String>南京 Nanjing</system:String>
@@ -41,12 +49,16 @@
                 </Grid>
             </StackPanel>
 
-            <StackPanel Margin="0,10,0,0">
+            <Border Style="{StaticResource GroupDividerStyle}" />
+
+            <StackPanel>
                 <TextBlock Style="{StaticResource GroupTitleStyle}" Text="密码输入框" />
                 <controls:FloatingLabelPasswordBox Label="密码" />
             </StackPanel>
 
-            <StackPanel Margin="0,10,0,0">
+            <Border Style="{StaticResource GroupDividerStyle}" />
+
+            <StackPanel>
                 <TextBlock Style="{StaticResource GroupTitleStyle}" Text="搜索框" />
                 <controls:SearchBox Label="搜索城市" SuggestionsSource="{StaticResource Cities}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap"
