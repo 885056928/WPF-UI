@@ -35,7 +35,8 @@
                                           SelectedValue="{Binding SelectedTheme, Mode=TwoWay}"
                                           SelectedValuePath="Tag">
                                     <ComboBoxItem Content="明亮" Tag="{x:Static theming:WpfUiTheme.Light}" />
-                                    <ComboBoxItem Content="暗夜工业灰" Tag="{x:Static theming:WpfUiTheme.IndustrialDark}" />
+                                    <ComboBoxItem Content="工业灰" Tag="{x:Static theming:WpfUiTheme.IndustrialDark}" />
+                                    <ComboBoxItem Content="暗夜" Tag="{x:Static theming:WpfUiTheme.Night}" />
                                 </ComboBox>
                             </StackPanel>
                             <ScrollViewer Padding="12"

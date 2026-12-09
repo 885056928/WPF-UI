@@ -17,14 +17,14 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ## 主题
 
-演示程序默认使用 **明亮**。在左侧菜单底部的 **主题** 下拉框可切换为 **暗夜工业灰**，切换时保留当前页面的输入和选中值。
+演示程序默认使用 **明亮**。在左侧菜单底部的 **主题** 下拉框，可切换到深灰色的 **工业灰** 或接近黑色的 **暗夜**。切换时保留当前页面的输入和选中值。
 
 在自己的 WPF 项目里，可以将 `WpfControls.Theming.WpfUiThemeDictionary` 加到窗口或应用的资源中。保留该实例，修改 `Theme` 即可切换配色。
 
 ```csharp
 using WpfControls.Theming;
 
-var themeResources = new WpfUiThemeDictionary { Theme = WpfUiTheme.IndustrialDark };
+var themeResources = new WpfUiThemeDictionary { Theme = WpfUiTheme.Night };
 Resources.MergedDictionaries.Add(themeResources);
 
 // 切回明亮主题。
@@ -32,6 +32,8 @@ themeResources.Theme = WpfUiTheme.Light;
 ```
 
 将字典加入窗口的 `Resources` 时只会影响该窗口。要让所有窗口共用主题，将字典加入 `Application.Current.Resources`。
+
+代码中使用 `WpfUiTheme.Light`、`WpfUiTheme.IndustrialDark` 和 `WpfUiTheme.Night` 分别选择明亮、工业灰和暗夜。
 
 ## 项目布局
 

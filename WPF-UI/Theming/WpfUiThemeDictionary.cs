@@ -6,7 +6,8 @@ namespace WpfControls.Theming;
 public enum WpfUiTheme
 {
     Light,
-    IndustrialDark
+    IndustrialDark,
+    Night
 }
 
 /// <summary>
@@ -36,6 +37,7 @@ public sealed class WpfUiThemeDictionary : ResourceDictionary
             {
                 WpfUiTheme.Light => ("Fluent.Light.xaml", "Light.xaml"),
                 WpfUiTheme.IndustrialDark => ("Fluent.Dark.xaml", "IndustrialDark.xaml"),
+                WpfUiTheme.Night => ("Fluent.Dark.xaml", "Night.xaml"),
                 _ => throw new ArgumentOutOfRangeException(nameof(value))
             };
 
