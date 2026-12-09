@@ -18,6 +18,8 @@
   <data name="DemoElasticSwitchGroup" xml:space="preserve"><value>弹性开关</value></data>
   <data name="DemoSpringGroup" xml:space="preserve"><value>弹簧按钮</value></data>
   <data name="DemoRippleGroup" xml:space="preserve"><value>波纹按钮</value></data>
+  <data name="DemoCheckBoxGroup" xml:space="preserve"><value>勾选框</value></data>
+  <data name="DemoCheckBoxLabel" xml:space="preserve"><value>启用通知</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>

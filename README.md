@@ -170,7 +170,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ## 按钮控件演示
 
-在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮** 和 **波纹按钮** 三组示例。窗口较矮时可在页面内滚动。
+在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。
 
 ### 弹簧按钮（SpringButton）
 
@@ -207,3 +207,15 @@ themeResources.Theme = WpfUiTheme.Light;
 ```
 
 `RippleButton` 继承 WPF `Button`，沿用 `Click`、`Command`、`CommandParameter` 和原生键盘操作，配色随主题切换。
+
+### 勾选框（AnimatedCheckBox）
+
+选中时，对勾从左下侧沿折点画向右上方，约 200 毫秒画完。取消选中时隐藏对勾，再次选中会从起点重新绘制。勾选框配色随主题切换。
+
+```xml
+<controls:AnimatedCheckBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                           Content="启用通知"
+                           IsChecked="{Binding NotificationsEnabled}" />
+```
+
+`AnimatedCheckBox` 继承 WPF `CheckBox`，支持 `IsChecked` 双向绑定、空格键操作和 `IsThreeState` 三态模式。

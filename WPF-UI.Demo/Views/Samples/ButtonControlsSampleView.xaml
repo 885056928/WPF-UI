@@ -44,11 +44,17 @@
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoSpringHint}" />
             </StackPanel>
 
-            <StackPanel>
+            <StackPanel Margin="0,0,0,16">
                 <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoRippleGroup}" />
                 <controls:RippleButton HorizontalAlignment="Left" Width="200" Height="48"
                                        Content="{localization:LocalizedText DemoRippleGroup}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoRippleHint}" />
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoCheckBoxGroup}" />
+                <controls:AnimatedCheckBox HorizontalAlignment="Left"
+                                           Content="{localization:LocalizedText DemoCheckBoxLabel}" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>
