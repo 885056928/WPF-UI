@@ -110,3 +110,21 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - `Files` 提供每个文件的缩略图、进度、状态及失败信息。删除按钮移除列表中的记录，对正在上传的文件请求取消。
 
 在演示程序左侧选择 **拖拽上传**。示例通过读取所选本地文件展示进度，实际服务端传输由接入方实现。
+
+### 日期选择器
+
+在演示程序左侧选择 **日期选择器**，可体验两种模式。
+
+| 控件 | 选择方式 | 双向绑定属性 |
+| --- | --- | --- |
+| `DateRangePicker` | 在同一日历中依次点选两日，自动按日期排序，包含起止日。两次选择同一天可得到单日范围。 | `SelectedRange`（`DateRange?`） |
+| `DateTimePicker` | 选择日期和时、分、秒，按 **确定** 应用，按 **取消** 保留上次结果。 | `SelectedDateTime`（`DateTime?`） |
+
+```xml
+<StackPanel xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+    <controls:DateRangePicker SelectedRange="{Binding BookingRange}" />
+    <controls:DateTimePicker SelectedDateTime="{Binding AppointmentTime}" />
+</StackPanel>
+```
+
+已确认的范围会在各周对应的位置连续高亮。关闭尚未选完的范围时，保留上次结果。日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。

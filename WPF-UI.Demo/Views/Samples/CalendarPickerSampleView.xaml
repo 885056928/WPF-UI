@@ -1,0 +1,16 @@
+<UserControl x:Class="WpfControls.Demo.Views.Samples.CalendarPickerSampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+             xml:lang="zh-CN">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" MaxWidth="330">
+            <TextBlock FontWeight="SemiBold" Text="日期范围" />
+            <controls:DateRangePicker Margin="0,7,0,0" />
+
+            <TextBlock Margin="0,18,0,0" FontWeight="SemiBold" Text="日期和时间" />
+            <controls:DateTimePicker Margin="0,7,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -101,5 +101,8 @@
                 </samples:FileUploadSampleView.DataContext>
             </samples:FileUploadSampleView>
         </TabItem>
+        <TabItem Header="日期选择器">
+            <samples:CalendarPickerSampleView />
+        </TabItem>
     </TabControl>
 </Window>
