@@ -5,6 +5,7 @@
     <controls:CalendarRangeMarkConverter x:Key="CalendarRangeMarkConverter" />
     <SolidColorBrush x:Key="CalendarRangeBrush" Color="#D7E9E2" />
     <SolidColorBrush x:Key="CalendarRangePreviewBrush" Color="#EAF4EF" />
+    <SolidColorBrush x:Key="CalendarRangeEndpointBrush" Color="#28634F" />
 
     <Style x:Key="CalendarPickerTriggerStyle" TargetType="{x:Type Button}">
         <Setter Property="MinHeight" Value="40" />
@@ -83,6 +84,12 @@
                                 </MultiBinding>
                             </Border.Tag>
                         </Border>
+                        <Ellipse x:Name="RangeEndpoint"
+                                 Width="24"
+                                 Height="24"
+                                 Fill="{StaticResource CalendarRangeEndpointBrush}"
+                                 Visibility="Collapsed"
+                                 IsHitTestVisible="False" />
                         <Border x:Name="DayOutline"
                                 Margin="2"
                                 BorderThickness="1"
@@ -94,18 +101,18 @@
                         <DataTrigger Binding="{Binding DataContext.PendingStartDate, RelativeSource={RelativeSource AncestorType={x:Type Calendar}}}" Value="{x:Null}">
                             <Setter TargetName="RangeBand" Property="Background" Value="{StaticResource CalendarRangeBrush}" />
                         </DataTrigger>
-                        <Trigger SourceName="RangeBand" Property="Tag" Value="{x:Static controls:CalendarRangeMark.None}">
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.None}">
                             <Setter TargetName="RangeBand" Property="Visibility" Value="Collapsed" />
-                        </Trigger>
-                        <Trigger SourceName="RangeBand" Property="Tag" Value="{x:Static controls:CalendarRangeMark.Single}">
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.Single}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="14" />
-                        </Trigger>
-                        <Trigger SourceName="RangeBand" Property="Tag" Value="{x:Static controls:CalendarRangeMark.Start}">
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.Start}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="14,0,0,14" />
-                        </Trigger>
-                        <Trigger SourceName="RangeBand" Property="Tag" Value="{x:Static controls:CalendarRangeMark.End}">
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.End}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="0,14,14,0" />
-                        </Trigger>
+                        </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="DayCell" Property="Background" Value="#EEF5F2" />
                         </Trigger>
@@ -115,6 +122,10 @@
                         <Trigger Property="IsBlackedOut" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
                         </Trigger>
+                        <DataTrigger Binding="{Binding Tag.IsConfirmedEndpoint, ElementName=RangeBand}" Value="True">
+                            <Setter TargetName="RangeEndpoint" Property="Visibility" Value="Visible" />
+                            <Setter Property="Foreground" Value="White" />
+                        </DataTrigger>
                         <Trigger Property="IsToday" Value="True">
                             <Setter TargetName="DayOutline" Property="BorderBrush" Value="#A36153" />
                         </Trigger>
