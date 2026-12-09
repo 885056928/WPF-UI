@@ -64,7 +64,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ### FloatingLabelTextBox
 
-带浮动标签的文本输入框。设置 `Label` 指定字段名称，使用原生 `Text` 属性读写或绑定文本。
+带圆角描边和浮动标签的文本输入框。设置 `Label` 指定字段名称，使用原生 `Text` 属性读写或绑定文本。
 
 ```xml
 <controls:FloatingLabelTextBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -72,8 +72,8 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
                                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 ```
 
-- 文本为空且失焦时，标签显示在输入框内。
-- 聚焦或文本非空时，标签缩小并移到输入框上方。清空文本并移出焦点后，标签回到框内。
+- 文本为空且失焦时，显示浅色圆角描边，标签位于输入框内。
+- 聚焦或文本非空时，描边变为青绿色，标签缩小并嵌入上边框的缺口。清空文本并移出焦点后，标签回到框内。
 - `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
 
 在演示程序的 **FloatingLabelTextBox** 页签，可以分别尝试空输入框和已有内容的输入框。
