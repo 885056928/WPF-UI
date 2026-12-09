@@ -32,7 +32,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 ## 新增控件
 
 1. 确定控件用途、公开属性、默认值和边界行为，再选择样式、`UserControl` 或可换模板的控件。
-2. 将控件实现放进 `Controls/`。可换模板的控件使用同名样式字典，并录入 `Themes/Generic.xaml`；原生控件的可选样式可按需放进独立的 `Styles/` 目录。
+2. 将控件实现放进 `Controls/`。可换模板的控件使用同名或与同类控件共用的样式字典，统一由 `Themes/Generic.xaml` 引入。原生控件的可选样式可按需放进独立的 `Styles/` 目录。
 3. 添加演示页，并在 `WPF-UI.Demo/MainWindow.xaml` 的侧边菜单中注册对应演示页。根据控件用途展示默认用法、数据绑定和关键边界。
 4. 构建解决方案并运行演示页，检查默认样式、相关交互和 WPF 绑定输出。
 5. 更新 README 中的控件清单，记录用法、默认值和兼容性相关约定。
@@ -132,3 +132,16 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 点选起始日后，将鼠标移到任一侧的另一日期即可用浅绿色预览两日之间的范围。鼠标离开日历后只标记起始日，点击第二个日期后确认并更新 `SelectedRange`。已确认范围的起止日用深绿色圆形和白字标记，中间日期用浅绿色连接。单日范围显示一个深绿色标记。关闭尚未选完的范围时，保留上次结果。
 
 日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。
+
+### 搜索框（SearchBox）
+
+`SearchBox` 在文字左侧显示放大镜，浮动标签与输入文字共用左侧起点。演示程序左侧的 **搜索框** 提供城市名称和英文拼写示例。
+
+```xml
+<controls:SearchBox Label="搜索城市"
+                    SuggestionsSource="{Binding Cities}"
+                    Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" />
+```
+
+- `SuggestionsSource` 接受 `IEnumerable<string>`，支持绑定 `ObservableCollection<string>`。输入时按包含关系匹配，英文忽略大小写。
+- 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。

@@ -1,0 +1,29 @@
+<UserControl x:Class="WpfControls.Demo.Views.Samples.SearchBoxSampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+
+    <UserControl.Resources>
+        <x:Array x:Key="Cities" Type="{x:Type system:String}">
+            <system:String>北京 Beijing</system:String>
+            <system:String>南京 Nanjing</system:String>
+            <system:String>上海 Shanghai</system:String>
+            <system:String>杭州 Hangzhou</system:String>
+            <system:String>苏州 Suzhou</system:String>
+            <system:String>厦门 Xiamen</system:String>
+            <system:String>深圳 Shenzhen</system:String>
+            <system:String>沈阳 Shenyang</system:String>
+            <system:String>成都 Chengdu</system:String>
+            <system:String>西安 Xi'an</system:String>
+        </x:Array>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" MaxWidth="360">
+            <controls:SearchBox Label="搜索城市" SuggestionsSource="{StaticResource Cities}" />
+            <TextBlock Margin="0,12,0,0" TextWrapping="Wrap"
+                       Text="试试输入「京」或「sh」。点击建议，或用 ↑ ↓ 选中后按 Enter。" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

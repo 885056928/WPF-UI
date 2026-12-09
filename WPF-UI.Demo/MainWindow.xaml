@@ -104,5 +104,8 @@
         <TabItem Header="日期选择器">
             <samples:CalendarPickerSampleView />
         </TabItem>
+        <TabItem Header="搜索框">
+            <samples:SearchBoxSampleView />
+        </TabItem>
     </TabControl>
 </Window>

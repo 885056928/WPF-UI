@@ -82,7 +82,7 @@
 
                         <Border x:Name="LabelPresenter"
                                 Grid.RowSpan="2"
-                                Margin="12,0"
+                                Margin="{TemplateBinding LabelMargin}"
                                 Padding="4,0"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top"
@@ -143,6 +143,96 @@
                             </MultiTrigger.Conditions>
                             <Setter TargetName="FieldFrame" Property="IsLabelFloating" Value="False" />
                         </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:SearchBox}" BasedOn="{StaticResource FloatingLabelInputStyle}">
+        <Setter Property="AutomationProperties.Name" Value="{Binding Label, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Padding" Value="0,8,12,8" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:SearchBox}">
+                    <Grid>
+                        <controls:FloatingLabelFrame x:Name="FieldFrame"
+                                                     Background="{TemplateBinding Background}"
+                                                     BorderBrush="{TemplateBinding BorderBrush}"
+                                                     BorderThickness="{TemplateBinding BorderThickness}"
+                                                     IsLabelFloating="True"
+                                                     Label="{TemplateBinding Label}"
+                                                     LabelMargin="40,0,12,0"
+                                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Path x:Name="SearchIcon"
+                                      Width="19"
+                                      Height="19"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      IsHitTestVisible="False"
+                                      Data="M 15,8 A 7,7 0 1 1 1,8 A 7,7 0 0 1 15,8 M 13,13 L 19,19"
+                                      Stretch="Uniform"
+                                      Stroke="{StaticResource FloatingLabelActiveBrush}"
+                                      StrokeThickness="1.7"
+                                      StrokeEndLineCap="Round" />
+                                <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Focusable="False" />
+                            </Grid>
+                        </controls:FloatingLabelFrame>
+
+                        <Popup x:Name="PART_SuggestionsPopup"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=FieldFrame}"
+                               StaysOpen="False"
+                               VerticalOffset="4">
+                            <Border Width="{Binding ActualWidth, ElementName=FieldFrame}"
+                                    Padding="3"
+                                    Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                    BorderBrush="{StaticResource FloatingLabelActiveBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <ListBox x:Name="PART_SuggestionsList"
+                                         MaxHeight="210"
+                                         AutomationProperties.Name="搜索建议"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Focusable="False"
+                                         FontSize="14"
+                                         HorizontalContentAlignment="Stretch"
+                                         IsTabStop="False"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListBoxItem}">
+                                            <Setter Property="Focusable" Value="False" />
+                                            <Setter Property="Padding" Value="10,6" />
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocusWithin" Value="False" />
+                                <Condition Property="Text" Value="" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="FieldFrame" Property="IsLabelFloating" Value="False" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="SearchIcon" Property="Stroke" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

@@ -15,6 +15,9 @@ internal sealed class FloatingLabelFrame : ContentControl
     public static readonly DependencyProperty LabelProperty =
         FloatingLabelTextBox.LabelProperty.AddOwner(typeof(FloatingLabelFrame), FloatingLabelTextBox.CreateLabelMetadata());
 
+    public static readonly DependencyProperty LabelMarginProperty = DependencyProperty.Register(
+        nameof(LabelMargin), typeof(Thickness), typeof(FloatingLabelFrame), new PropertyMetadata(new Thickness(12, 0, 12, 0)));
+
     public static readonly DependencyProperty IsLabelFloatingProperty = DependencyProperty.Register(
         nameof(IsLabelFloating),
         typeof(bool),
@@ -27,6 +30,12 @@ internal sealed class FloatingLabelFrame : ContentControl
     {
         get => (string)GetValue(LabelProperty);
         set => SetValue(LabelProperty, value);
+    }
+
+    public Thickness LabelMargin
+    {
+        get => (Thickness)GetValue(LabelMarginProperty);
+        set => SetValue(LabelMarginProperty, value);
     }
 
     public bool IsLabelFloating
