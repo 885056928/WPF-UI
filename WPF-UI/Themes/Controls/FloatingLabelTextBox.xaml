@@ -162,6 +162,63 @@
                 Value="{Binding Label, RelativeSource={RelativeSource AncestorType={x:Type controls:FloatingLabelPasswordBox}}}" />
     </Style>
 
+    <Geometry x:Key="FloatingLabelPasswordClosedEye">
+        M 2.5,8 Q 10,14.5 17.5,8 M 5,10 L 3.7,12 M 10,11.25 L 10,14 M 15,10 L 16.3,12
+    </Geometry>
+    <Geometry x:Key="FloatingLabelPasswordOpenEye">
+        M 2,10 C 4,6.5 7,4.5 10,4.5 C 13,4.5 16,6.5 18,10 C 16,13.5 13,15.5 10,15.5 C 7,15.5 4,13.5 2,10 Z
+        M 12.3,10 A 2.3,2.3 0 1 0 7.7,10 A 2.3,2.3 0 1 0 12.3,10 Z
+    </Geometry>
+
+    <Style x:Key="FloatingLabelPasswordVisibilityButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource FloatingLabelActiveBrush}" />
+        <Setter Property="Content" Value="{StaticResource FloatingLabelPasswordClosedEye}" />
+        <Setter Property="AutomationProperties.Name" Value="显示密码" />
+        <Setter Property="ToolTip" Value="显示密码" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <Path x:Name="VisibilityIcon"
+                              Width="20"
+                              Height="20"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                              Stroke="{TemplateBinding Foreground}"
+                              StrokeThickness="1.6"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round"
+                              Stretch="Uniform" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource FloatingLabelActiveBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style TargetType="{x:Type controls:FloatingLabelPasswordBox}" BasedOn="{StaticResource FloatingLabelInputStyle}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
@@ -195,10 +252,8 @@
                             <Button x:Name="PART_VisibilityButton"
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
-                                    Margin="0,0,12,0"
-                                    Padding="8,4"
-                                    FontSize="14"
-                                    Content="显示" />
+                                    Margin="0,0,8,0"
+                                    Style="{StaticResource FloatingLabelPasswordVisibilityButtonStyle}" />
                         </Grid>
                     </controls:FloatingLabelFrame>
                     <ControlTemplate.Triggers>
@@ -212,7 +267,10 @@
                         <Trigger Property="IsPasswordVisible" Value="True">
                             <Setter TargetName="PART_PasswordHost" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PART_RevealedInput" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="PART_VisibilityButton" Property="Content" Value="隐藏" />
+                            <Setter TargetName="PART_VisibilityButton" Property="Content"
+                                    Value="{StaticResource FloatingLabelPasswordOpenEye}" />
+                            <Setter TargetName="PART_VisibilityButton" Property="AutomationProperties.Name" Value="隐藏密码" />
+                            <Setter TargetName="PART_VisibilityButton" Property="ToolTip" Value="隐藏密码" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

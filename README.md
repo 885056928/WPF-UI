@@ -80,7 +80,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ### FloatingLabelPasswordBox
 
-带浮动标签的密码输入框，与 `FloatingLabelTextBox` 共用圆角描边和标签动画。输入时默认遮挡，按右侧的 **显示** 或 **隐藏** 按钮切换，切换后可继续编辑。
+带浮动标签的密码输入框，与 `FloatingLabelTextBox` 共用圆角描边和标签动画。输入时默认遮挡，点击右侧眼睛图标切换，切换后可继续编辑。闭眼表示密码已遮挡，睁眼表示密码可见。
 
 ```xml
 <controls:FloatingLabelPasswordBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
