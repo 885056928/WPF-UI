@@ -179,7 +179,9 @@ themeResources.Theme = WpfUiTheme.Light;
                          Value="{Binding Volume}" />
 ```
 
-横向轨道下方显示刻度和最小值、最大值，竖直布局时显示在轨道左侧。Demo 的范围为 0 到 100，间隔为 10。用 `TickFrequency` 设置等间隔刻度，或用 `Ticks` 指定刻度值。拖动或点击轨道默认吸附到最近刻度，可通过 `IsSnapToTickEnabled="False"` 关闭吸附。
+横向轨道下方显示刻度和最小值、最大值，竖直布局时显示在轨道左侧。Demo 的范围为 0 到 100，间隔为 10。用 `TickFrequency` 设置等间隔刻度，或用 `Ticks` 指定刻度值。
+
+按住滑钮拖动时，滑钮可停在任意两个刻度之间。松手后默认平滑吸附到最近刻度，点击轨道时直接以最近刻度为目标。设置 `IsSnapToTickEnabled="False"` 后，松手时保留连续值。
 
 离滑钮当前显示位置最近的刻度用绿色高亮，其余刻度保持灰色。高亮随滑钮的过渡动画切换。
 
