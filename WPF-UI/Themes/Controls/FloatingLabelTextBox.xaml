@@ -22,7 +22,6 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:FloatingLabelTextBox}">
                     <ControlTemplate.Resources>
-                        <ScaleTransform x:Key="FloatingScale" ScaleX="0.7" ScaleY="0.7" />
                         <ScaleTransform x:Key="InlineScale" ScaleX="0.9" ScaleY="0.9" />
                     </ControlTemplate.Resources>
 
@@ -33,16 +32,16 @@
                         </Grid.RowDefinitions>
 
                         <!-- 预留半个浮动标签的高度，使文字居中跨过上描边且切换时输入区域不跳动。 -->
-                        <TextBlock x:Name="LabelSpace"
-                                   Margin="16,0"
-                                   FontWeight="SemiBold"
-                                   Text="{TemplateBinding Label}"
-                                   TextTrimming="CharacterEllipsis"
-                                   Visibility="Hidden">
-                            <TextBlock.LayoutTransform>
-                                <ScaleTransform ScaleX="0.7" ScaleY="0.35" />
-                            </TextBlock.LayoutTransform>
-                        </TextBlock>
+                        <Grid x:Name="LabelSpace" Visibility="Hidden">
+                            <TextBlock Margin="16,0"
+                                       FontWeight="SemiBold"
+                                       Text="{TemplateBinding Label}"
+                                       TextTrimming="CharacterEllipsis">
+                                <TextBlock.LayoutTransform>
+                                    <ScaleTransform ScaleX="0.7" ScaleY="0.35" />
+                                </TextBlock.LayoutTransform>
+                            </TextBlock>
+                        </Grid>
 
                         <Grid Grid.Row="1" MinHeight="64">
                             <Border Background="{TemplateBinding Background}"
@@ -63,6 +62,10 @@
                                         <Binding ElementName="LabelPresenter" Path="ActualWidth" />
                                         <Binding ElementName="LabelPresenter" Path="Margin.Left" />
                                         <Binding Path="BorderThickness.Top" RelativeSource="{RelativeSource Self}" />
+                                        <Binding ElementName="PART_LabelMotion" Path="ActualWidth" />
+                                        <Binding ElementName="PART_LabelMotion" Path="RenderTransform.Children[0].ScaleX" />
+                                        <Binding ElementName="PART_LabelMotion" Path="RenderTransform.Children[1].Y" />
+                                        <Binding ElementName="LabelSpace" Path="ActualHeight" />
                                     </MultiBinding>
                                 </Border.Clip>
                             </Border>
@@ -75,12 +78,14 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top"
                                 IsHitTestVisible="False">
-                            <TextBlock x:Name="LabelText"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource FloatingLabelActiveBrush}"
-                                       LayoutTransform="{StaticResource FloatingScale}"
-                                       Text="{TemplateBinding Label}"
-                                       TextTrimming="CharacterEllipsis" />
+                            <Grid x:Name="PART_LabelMotion">
+                                <TextBlock x:Name="LabelText"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource FloatingLabelActiveBrush}"
+                                           LayoutTransform="{StaticResource InlineScale}"
+                                           Text="{TemplateBinding Label}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
                         </Border>
                     </Grid>
 
@@ -90,14 +95,9 @@
                                 <Condition Property="IsKeyboardFocusWithin" Value="False" />
                                 <Condition Property="Text" Value="" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="LabelPresenter" Property="Grid.Row" Value="1" />
-                            <Setter TargetName="LabelPresenter" Property="Grid.RowSpan" Value="1" />
-                            <Setter TargetName="LabelPresenter" Property="VerticalAlignment" Value="Center" />
                             <Setter TargetName="LabelText" Property="Foreground" Value="{StaticResource FloatingLabelIdleBrush}" />
                             <Setter TargetName="LabelText" Property="FontWeight" Value="Normal" />
-                            <Setter TargetName="LabelText" Property="LayoutTransform" Value="{StaticResource InlineScale}" />
                             <Setter TargetName="InputBorder" Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
-                            <Setter TargetName="InputBorder" Property="Clip" Value="{x:Null}" />
                         </MultiTrigger>
 
                         <Trigger Property="Label" Value="">
