@@ -1,6 +1,6 @@
 # WPF 自定义控件库
 
-用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。演示程序包含可交互的控件示例。
+用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。演示程序通过左侧菜单选择控件，在右侧显示对应的可交互示例。
 
 ## 构建与运行
 
@@ -22,7 +22,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 | `WPF-UI/Controls/` | 控件类与交互逻辑，也可存放固定布局的 `UserControl`。 |
 | `WPF-UI/Themes/Generic.xaml` | 可换模板控件的默认样式入口。 |
 | `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
-| `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示程序主窗口提供入口。 |
+| `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示主窗口的左侧菜单提供入口。 |
 | `WPF-UI.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
 
 演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
@@ -33,7 +33,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 1. 确定控件用途、公开属性、默认值和边界行为，再选择样式、`UserControl` 或可换模板的控件。
 2. 将控件实现放进 `Controls/`。可换模板的控件使用同名样式字典，并录入 `Themes/Generic.xaml`；原生控件的可选样式可按需放进独立的 `Styles/` 目录。
-3. 添加演示页和主窗口入口。根据控件用途展示默认用法、数据绑定和关键边界。
+3. 添加演示页，并在 `WPF-UI.Demo/MainWindow.xaml` 的侧边菜单中注册对应演示页。根据控件用途展示默认用法、数据绑定和关键边界。
 4. 构建解决方案并运行演示页，检查默认样式、相关交互和 WPF 绑定输出。
 5. 更新 README 中的控件清单，记录用法、默认值和兼容性相关约定。
 
@@ -41,7 +41,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ### NumericUpDown
 
-可直接输入的数值控件，支持按钮和方向键步进。打开演示程序中的 **NumericUpDown** 页签，可用输入框和滑块验证双向绑定。
+可直接输入的数值控件，支持按钮和方向键步进。在演示程序左侧选择 **NumericUpDown**，可用输入框和滑块验证双向绑定。
 
 ```xml
 <controls:NumericUpDown xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -76,4 +76,4 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - 聚焦或文本非空时，描边变为青绿色，标签平滑缩小并移到上边框的缺口。清空后标签在聚焦期间保持浮起，移出焦点后再平滑放大并回到框内。
 - `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
 
-在演示程序的 **FloatingLabelTextBox** 页签，可以分别尝试空输入框和已有内容的输入框。
+在演示程序左侧选择 **FloatingLabelTextBox**，可以分别尝试空输入框和已有内容的输入框。
