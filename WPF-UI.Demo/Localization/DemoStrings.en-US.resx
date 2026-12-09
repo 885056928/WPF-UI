@@ -20,6 +20,7 @@
   <data name="DemoRippleGroup" xml:space="preserve"><value>Ripple button</value></data>
   <data name="DemoCheckBoxGroup" xml:space="preserve"><value>Checkbox</value></data>
   <data name="DemoCheckBoxLabel" xml:space="preserve"><value>Enable notifications</value></data>
+  <data name="DemoSliderGroup" xml:space="preserve"><value>Slider</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>Floating label inputs</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>Phone number</value></data>
   <data name="DemoCode" xml:space="preserve"><value>Code</value></data>

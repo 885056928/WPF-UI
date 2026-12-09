@@ -168,6 +168,18 @@ themeResources.Theme = WpfUiTheme.Light;
 - 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。
 - 输入有内容时，点击右侧的 **×** 可清空 `Text` 并收起候选列表，光标留在输入框内。空内容和只读状态会隐藏清空按钮。
 
+### 滑块（AnimatedSlider）
+
+在 Demo 左侧选择 **输入控件**，可试用 **滑块**。拖动时，轨道填充、滑钮和数值气泡共用一个显示值，每次更新都从当前帧开始，使用 120 毫秒的二次缓出动画。
+
+```xml
+<controls:AnimatedSlider xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                         Minimum="0" Maximum="100" SmallChange="1" LargeChange="10"
+                         Value="{Binding Volume}" />
+```
+
+`Value` 支持双向绑定，并在操作时立即更新。气泡显示动画中的数值，最多保留两位小数。控件支持点击轨道、键盘操作、刻度吸附，以及水平和竖直布局。
+
 ## 按钮控件演示
 
 在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。

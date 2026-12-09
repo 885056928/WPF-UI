@@ -10,5 +10,6 @@
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/ElasticSwitch.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/RippleButton.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/AnimatedCheckBox.xaml" />
+        <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/AnimatedSlider.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
