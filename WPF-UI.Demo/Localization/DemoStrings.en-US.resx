@@ -16,6 +16,7 @@
   <data name="DemoDatePage" xml:space="preserve"><value>Date pickers</value></data>
   <data name="DemoSpringPage" xml:space="preserve"><value>Spring button</value></data>
   <data name="DemoElasticSwitchPage" xml:space="preserve"><value>Elastic switch</value></data>
+  <data name="DemoRipplePage" xml:space="preserve"><value>Ripple button</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>Floating label inputs</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>Phone number</value></data>
   <data name="DemoCode" xml:space="preserve"><value>Code</value></data>
@@ -30,4 +31,5 @@
   <data name="DemoSpringHint" xml:space="preserve"><value>Press and hold the button with the mouse or Space, then release to see it bounce.</value></data>
   <data name="DemoSwitchOff" xml:space="preserve"><value>Off</value></data>
   <data name="DemoSwitchOn" xml:space="preserve"><value>On</value></data>
+  <data name="DemoRippleHint" xml:space="preserve"><value>Click either end of the button to see the ripple spread from where you press.</value></data>
 </root>

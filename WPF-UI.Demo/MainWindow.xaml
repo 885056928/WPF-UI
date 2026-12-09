@@ -126,5 +126,8 @@
         <TabItem Header="{localization:LocalizedText DemoElasticSwitchPage}">
             <samples:ElasticSwitchSampleView />
         </TabItem>
+        <TabItem Header="{localization:LocalizedText DemoRipplePage}">
+            <samples:RippleButtonSampleView />
+        </TabItem>
     </TabControl>
 </Window>

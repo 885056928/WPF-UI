@@ -189,3 +189,15 @@ themeResources.Theme = WpfUiTheme.Light;
 ```
 
 切换时，圆点随移动横向拉长成胶囊形，到达滑轨另一端时恢复为圆形，轻微越过终点再回稳。连续切换时，动画从当前的位置和形状继续。滑轨及圆点配色随主题切换。
+
+### 波纹按钮（RippleButton）
+
+鼠标左键按下时，圆形波纹以实际落点为圆心向外扩散，沿按钮圆角裁剪并逐渐淡出。连续点击时，每个波纹从各自的落点播放。在 Demo 左侧选择 **波纹按钮**，可点击按钮两端观察效果。
+
+```xml
+<controls:RippleButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                       Content="保存"
+                       Command="{Binding SaveCommand}" />
+```
+
+`RippleButton` 继承 WPF `Button`，沿用 `Click`、`Command`、`CommandParameter` 和原生键盘操作，配色随主题切换。

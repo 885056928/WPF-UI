@@ -8,5 +8,6 @@
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/CalendarPickers.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/SpringButton.xaml" />
         <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/ElasticSwitch.xaml" />
+        <ResourceDictionary Source="/WPF-UI;component/Themes/Controls/RippleButton.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

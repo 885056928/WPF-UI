@@ -16,6 +16,7 @@
   <data name="DemoDatePage" xml:space="preserve"><value>日期选择器</value></data>
   <data name="DemoSpringPage" xml:space="preserve"><value>弹簧按钮</value></data>
   <data name="DemoElasticSwitchPage" xml:space="preserve"><value>弹性开关</value></data>
+  <data name="DemoRipplePage" xml:space="preserve"><value>波纹按钮</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>
@@ -30,4 +31,5 @@
   <data name="DemoSpringHint" xml:space="preserve"><value>用鼠标按住按钮，或聚焦后按住空格键，松开时观察回弹。</value></data>
   <data name="DemoSwitchOff" xml:space="preserve"><value>已关闭</value></data>
   <data name="DemoSwitchOn" xml:space="preserve"><value>已开启</value></data>
+  <data name="DemoRippleHint" xml:space="preserve"><value>试着点击按钮的两端，观察波纹从按下的位置扩散。</value></data>
 </root>
