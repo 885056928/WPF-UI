@@ -244,6 +244,7 @@
                                          FontSize="14"
                                          HorizontalContentAlignment="Stretch"
                                          IsTabStop="False"
+                                         Tag="{TemplateBinding Text}"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                     <ListBox.ItemContainerStyle>
                                         <Style TargetType="{x:Type ListBoxItem}">
@@ -253,7 +254,10 @@
                                     </ListBox.ItemContainerStyle>
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" />
+                                            <controls:SearchSuggestionTextBlock
+                                                Keyword="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+                                                MatchForeground="{StaticResource FloatingLabelActiveBrush}"
+                                                TextTrimming="CharacterEllipsis" />
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>

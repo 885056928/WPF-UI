@@ -143,6 +143,6 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
                     Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" />
 ```
 
-- `SuggestionsSource` 接受 `IEnumerable<string>`，支持绑定 `ObservableCollection<string>`。输入时按包含关系匹配，英文忽略大小写。
+- `SuggestionsSource` 接受 `IEnumerable<string>`，支持绑定 `ObservableCollection<string>`。输入时按包含关系匹配，英文忽略大小写。每个候选项中命中关键词的文字会用绿色粗体标出。
 - 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。
 - 输入有内容时，点击右侧的 **×** 可清空 `Text` 并收起候选列表，光标留在输入框内。空内容和只读状态会隐藏清空按钮。
