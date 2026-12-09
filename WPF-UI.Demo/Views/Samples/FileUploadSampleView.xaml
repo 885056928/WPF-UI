@@ -1,0 +1,14 @@
+<UserControl x:Class="WpfControls.Demo.Views.Samples.FileUploadSampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="440" Margin="16">
+            <TextBlock Margin="0,0,0,10"
+                       Text="此演示通过读取本地文件展示上传进度。"
+                       TextWrapping="Wrap" />
+            <controls:FileUpload UploadFileAsync="{Binding UploadFileAsync}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

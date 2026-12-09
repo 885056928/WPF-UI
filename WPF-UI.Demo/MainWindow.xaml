@@ -94,5 +94,12 @@
         <TabItem Header="密码输入框">
             <samples:FloatingLabelPasswordBoxSampleView />
         </TabItem>
+        <TabItem Header="拖拽上传">
+            <samples:FileUploadSampleView>
+                <samples:FileUploadSampleView.DataContext>
+                    <viewModels:FileUploadSampleViewModel />
+                </samples:FileUploadSampleView.DataContext>
+            </samples:FileUploadSampleView>
+        </TabItem>
     </TabControl>
 </Window>

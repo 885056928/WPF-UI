@@ -92,3 +92,20 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - 重新隐藏、控件从界面移除或更换模板时，明文编辑器会清空，密码值仍保留。
 
 在演示程序左侧选择 **密码输入框**，可尝试遮挡输入、显示和重新隐藏。
+
+### FileUpload
+
+虚线区域支持拖拽和点击多选文件，并提前显示文件限制。默认接受 `.jpg`、`.jpeg`、`.png`，单文件最大 10 MB（10 × 1024 × 1024 字节）。两种入口共用扩展名、大小和重复文件校验。
+
+```xml
+<controls:FileUpload xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+                     AllowedExtensions=".jpg;.jpeg;.png"
+                     MaxFileSizeBytes="10485760"
+                     UploadFileAsync="{Binding UploadFileAsync}" />
+```
+
+- `AllowedExtensions` 用逗号或分号分隔扩展名，`MaxFileSizeBytes` 以字节为单位。修改限制会同步更新上传区提示。
+- 将接入方的 `FileUploadHandler` 绑定到 `UploadFileAsync`。控件依次提供文件信息、只读文件流、进度回调（0–100）和取消令牌。请在回调完成前使用文件流，并把取消令牌传给传输操作。
+- `Files` 提供每个文件的进度、状态及失败信息。删除按钮移除列表中的记录，对正在上传的文件请求取消。
+
+在演示程序左侧选择 **拖拽上传**。示例通过读取所选本地文件展示进度，实际服务端传输由接入方实现。
