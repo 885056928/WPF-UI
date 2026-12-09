@@ -14,6 +14,7 @@ namespace WpfControls.Controls;
 /// </summary>
 [TemplatePart(Name = PopupPartName, Type = typeof(Popup))]
 [TemplatePart(Name = ListPartName, Type = typeof(ListBox))]
+[TemplatePart(Name = ClearButtonPartName, Type = typeof(ButtonBase))]
 public class SearchBox : FloatingLabelTextBox
 {
     static SearchBox()
@@ -28,6 +29,7 @@ public class SearchBox : FloatingLabelTextBox
 
     private const string PopupPartName = "PART_SuggestionsPopup";
     private const string ListPartName = "PART_SuggestionsList";
+    private const string ClearButtonPartName = "PART_ClearButton";
 
     public static readonly DependencyProperty SuggestionsSourceProperty = DependencyProperty.Register(
         nameof(SuggestionsSource), typeof(IEnumerable<string>), typeof(SearchBox),
@@ -35,6 +37,7 @@ public class SearchBox : FloatingLabelTextBox
 
     private Popup? popup;
     private ListBox? suggestionList;
+    private ButtonBase? clearButton;
 
     /// <summary>
     /// 获取或设置用于匹配输入内容的本地候选词。
@@ -53,12 +56,23 @@ public class SearchBox : FloatingLabelTextBox
             suggestionList.PreviewMouseLeftButtonUp -= OnSuggestionMouseUp;
         }
 
+        if (clearButton is not null)
+        {
+            clearButton.Click -= OnClearButtonClick;
+        }
+
         base.OnApplyTemplate();
         popup = GetTemplateChild(PopupPartName) as Popup;
         suggestionList = GetTemplateChild(ListPartName) as ListBox;
+        clearButton = GetTemplateChild(ClearButtonPartName) as ButtonBase;
         if (suggestionList is not null)
         {
             suggestionList.PreviewMouseLeftButtonUp += OnSuggestionMouseUp;
+        }
+
+        if (clearButton is not null)
+        {
+            clearButton.Click += OnClearButtonClick;
         }
 
         RefreshSuggestions();
@@ -205,6 +219,19 @@ public class SearchBox : FloatingLabelTextBox
         SetCurrentValue(TextProperty, suggestion);
         Select(Text.Length, 0);
         CloseSuggestions();
+    }
+
+    private void OnClearButtonClick(object sender, RoutedEventArgs e)
+    {
+        if (!IsEnabled || IsReadOnly)
+        {
+            return;
+        }
+
+        // 清空后保留 Text 绑定，将焦点留给下一次输入。
+        SetCurrentValue(TextProperty, string.Empty);
+        CloseSuggestions();
+        Focus();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)

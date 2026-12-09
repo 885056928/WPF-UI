@@ -169,6 +169,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="40" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <Path x:Name="SearchIcon"
                                       Width="19"
@@ -182,6 +183,43 @@
                                       StrokeThickness="1.7"
                                       StrokeEndLineCap="Round" />
                                 <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Focusable="False" />
+                                <Button x:Name="PART_ClearButton"
+                                        Grid.Column="2"
+                                        Width="32"
+                                        Height="32"
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="清空搜索"
+                                        Focusable="False"
+                                        Foreground="{StaticResource FloatingLabelActiveBrush}"
+                                        ToolTip="清空搜索">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="{x:Type Button}">
+                                            <Border x:Name="ClearBackground" Background="Transparent" CornerRadius="8">
+                                                <Path Width="12"
+                                                      Height="12"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"
+                                                      Data="M 1,1 L 11,11 M 11,1 L 1,11"
+                                                      Stretch="Uniform"
+                                                      Stroke="{TemplateBinding Foreground}"
+                                                      StrokeThickness="1.6"
+                                                      StrokeStartLineCap="Round"
+                                                      StrokeEndLineCap="Round" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ClearBackground" Property="Background"
+                                                            Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="ClearBackground" Property="Background"
+                                                            Value="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
                             </Grid>
                         </controls:FloatingLabelFrame>
 
@@ -230,8 +268,15 @@
                             </MultiTrigger.Conditions>
                             <Setter TargetName="FieldFrame" Property="IsLabelFloating" Value="False" />
                         </MultiTrigger>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="SearchIcon" Property="Stroke" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                            <Setter TargetName="PART_ClearButton" Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
