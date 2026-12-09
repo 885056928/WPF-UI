@@ -81,14 +81,14 @@
             </Style>
         </TabControl.ItemContainerStyle>
 
-        <TabItem Header="NumericUpDown">
+        <TabItem Header="数值输入框">
             <samples:NumericUpDownSampleView>
                 <samples:NumericUpDownSampleView.DataContext>
                     <viewModels:NumericUpDownSampleViewModel />
                 </samples:NumericUpDownSampleView.DataContext>
             </samples:NumericUpDownSampleView>
         </TabItem>
-        <TabItem Header="FloatingLabelTextBox">
+        <TabItem Header="浮动标签输入框">
             <samples:FloatingLabelTextBoxSampleView />
         </TabItem>
     </TabControl>

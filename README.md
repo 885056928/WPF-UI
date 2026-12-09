@@ -41,7 +41,7 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 ### NumericUpDown
 
-可直接输入的数值控件，支持按钮和方向键步进。在演示程序左侧选择 **NumericUpDown**，可用输入框和滑块验证双向绑定。
+可直接输入的数值控件，支持按钮和方向键步进。在演示程序左侧选择 **数值输入框**，可用输入框和滑块验证双向绑定。
 
 ```xml
 <controls:NumericUpDown xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -76,4 +76,4 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 - 聚焦或文本非空时，描边变为青绿色，标签平滑缩小并移到上边框的缺口。清空后标签在聚焦期间保持浮起，移出焦点后再平滑放大并回到框内。
 - `Label` 支持数据绑定。给 `Label` 留空时，控件会收起标签区域。
 
-在演示程序左侧选择 **FloatingLabelTextBox**，可以分别尝试空输入框和已有内容的输入框。
+在演示程序左侧选择 **浮动标签输入框**，可以分别尝试空输入框和已有内容的输入框。
