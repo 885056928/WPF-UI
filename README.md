@@ -69,7 +69,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
 
-控件库生成 `WPF-UI.dll`。Demo 和本文的 XAML 示例统一使用 `UI` 前缀，声明为 `xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"`。
+控件库生成 `WPF-UI.dll`。控件库样式、Demo 和 Wiki 的 XAML 统一使用 `UI` 前缀。应用项目引用控件库后，声明为 `xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"`。
 
 ## 新增控件
 

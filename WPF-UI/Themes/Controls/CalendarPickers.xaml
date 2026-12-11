@@ -1,10 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:WpfControls.Controls"
+                    xmlns:UI="clr-namespace:WpfControls.Controls"
                     xmlns:theming="clr-namespace:WpfControls.Theming"
                     xmlns:localization="clr-namespace:WpfControls.Localization">
 
-    <controls:CalendarRangeMarkConverter x:Key="CalendarRangeMarkConverter" />
+    <UI:CalendarRangeMarkConverter x:Key="CalendarRangeMarkConverter" />
 
     <Style x:Key="CalendarPickerTriggerStyle" TargetType="{x:Type Button}">
         <Setter Property="MinHeight" Value="40" />
@@ -281,16 +281,16 @@
                         <DataTrigger Binding="{Binding DataContext.PendingStartDate, RelativeSource={RelativeSource AncestorType={x:Type Calendar}}}" Value="{x:Null}">
                             <Setter TargetName="RangeBand" Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Range}}" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.None}">
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static UI:CalendarRangeMark.None}">
                             <Setter TargetName="RangeBand" Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.Single}">
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static UI:CalendarRangeMark.Single}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="14" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.Start}">
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static UI:CalendarRangeMark.Start}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="14,0,0,14" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static controls:CalendarRangeMark.End}">
+                        <DataTrigger Binding="{Binding Tag.Mark, ElementName=RangeBand}" Value="{x:Static UI:CalendarRangeMark.End}">
                             <Setter TargetName="RangeBand" Property="CornerRadius" Value="0,14,14,0" />
                         </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -319,13 +319,13 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:DateRangePicker}">
+    <Style TargetType="{x:Type UI:DateRangePicker}">
         <Setter Property="Language" Value="{DynamicResource {x:Static localization:WpfUiLanguageDictionary.LanguageKey}}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="MinWidth" Value="226" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:DateRangePicker}">
+                <ControlTemplate TargetType="{x:Type UI:DateRangePicker}">
                     <Grid>
                         <Button x:Name="PART_Trigger"
                                 AutomationProperties.Name="{localization:LocalizedText DateRangePrompt}"
@@ -348,7 +348,7 @@
                                             <ColumnDefinition Width="12" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <controls:LocalizedCalendar x:Name="PART_Calendar"
+                                        <UI:LocalizedCalendar x:Name="PART_Calendar"
                                                   AutomationProperties.Name="{localization:LocalizedText RangeLeftCalendar}"
                                                   Language="{TemplateBinding Language}"
                                                   Style="{StaticResource CalendarPickerCalendarStyle}"
@@ -356,7 +356,7 @@
                                                   DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                                   SelectionMode="SingleDate"
                                                   Tag="{Binding DisplayDate, ElementName=PART_NextCalendar}" />
-                                        <controls:LocalizedCalendar x:Name="PART_NextCalendar"
+                                        <UI:LocalizedCalendar x:Name="PART_NextCalendar"
                                                   Grid.Column="2"
                                                   AutomationProperties.Name="{localization:LocalizedText RangeRightCalendar}"
                                                   Language="{TemplateBinding Language}"
@@ -380,13 +380,13 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:DateTimePicker}">
+    <Style TargetType="{x:Type UI:DateTimePicker}">
         <Setter Property="Language" Value="{DynamicResource {x:Static localization:WpfUiLanguageDictionary.LanguageKey}}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="MinWidth" Value="226" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:DateTimePicker}">
+                <ControlTemplate TargetType="{x:Type UI:DateTimePicker}">
                     <Grid>
                         <Button x:Name="PART_Trigger"
                                 AutomationProperties.Name="{localization:LocalizedText DateTimePrompt}"
@@ -400,7 +400,7 @@
                                StaysOpen="False">
                             <Border Style="{StaticResource CalendarPickerPanelStyle}">
                                 <StackPanel>
-                                    <controls:LocalizedCalendar x:Name="PART_Calendar"
+                                    <UI:LocalizedCalendar x:Name="PART_Calendar"
                                               AutomationProperties.Name="{localization:LocalizedText DateTimeCalendar}"
                                               Language="{TemplateBinding Language}"
                                               Style="{StaticResource CalendarPickerCalendarStyle}"
