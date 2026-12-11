@@ -1,7 +1,7 @@
 <UserControl x:Class="WpfControls.Demo.Views.Samples.RollingNumberSampleView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+             xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              xmlns:viewModels="clr-namespace:WpfControls.Demo.ViewModels">
 
@@ -10,11 +10,11 @@
     </UserControl.DataContext>
 
     <StackPanel Margin="20" MaxWidth="360">
-        <controls:RollingNumberLabel DecimalValue="{Binding Value}" DecimalPlaces="2" FontSize="42"
+        <UI:RollingNumberLabel DecimalValue="{Binding Value}" DecimalPlaces="2" FontSize="42"
                                      Width="220" HorizontalAlignment="Left" />
         <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-            <controls:SpringButton Content="{localization:LocalizedText DemoRollingDecrease}" Command="{Binding DecreaseCommand}" />
-            <controls:SpringButton Margin="8,0,0,0" Content="{localization:LocalizedText DemoRollingIncrease}" Command="{Binding IncreaseCommand}" />
+            <UI:SpringButton Content="{localization:LocalizedText DemoRollingDecrease}" Command="{Binding DecreaseCommand}" />
+            <UI:SpringButton Margin="8,0,0,0" Content="{localization:LocalizedText DemoRollingIncrease}" Command="{Binding IncreaseCommand}" />
         </StackPanel>
     </StackPanel>
 </UserControl>

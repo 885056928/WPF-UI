@@ -69,7 +69,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 演示程序通过项目引用使用控件库。其他目标框架兼容的 WPF 项目可同样添加对 `WPF-UI/WPF-UI.csproj` 的项目引用。
 
-控件库生成 `WPF-UI.dll`。在 XAML 中使用 `assembly=WPF-UI` 引用该程序集。
+控件库生成 `WPF-UI.dll`。Demo 和本文的 XAML 示例统一使用 `UI` 前缀，声明为 `xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"`。
 
 ## 新增控件
 
@@ -88,7 +88,7 @@ themeResources.Theme = WpfUiTheme.Light;
 带圆角描边和浮动标签的文本输入框。设置 `Label` 指定字段名称，使用原生 `Text` 属性读写或绑定文本。
 
 ```xml
-<controls:FloatingLabelTextBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:FloatingLabelTextBox xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                                Label="姓名"
                                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 ```
@@ -104,7 +104,7 @@ themeResources.Theme = WpfUiTheme.Light;
 带浮动标签的密码输入框，与 `FloatingLabelTextBox` 共用圆角描边和标签动画。输入时默认遮挡，点击右侧眼睛图标切换，切换后可继续编辑。闭眼表示密码已遮挡，睁眼表示密码可见。
 
 ```xml
-<controls:FloatingLabelPasswordBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:FloatingLabelPasswordBox xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                                    Label="密码" />
 ```
 
@@ -119,7 +119,7 @@ themeResources.Theme = WpfUiTheme.Light;
 虚线区域支持拖拽和点击多选文件，并提前显示文件限制。默认接受 `.jpg`、`.jpeg`、`.png`，单文件最大 10 MB（10 × 1024 × 1024 字节）。两种入口共用扩展名、大小和重复文件校验。
 
 ```xml
-<controls:FileUpload xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:FileUpload xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                      AllowedExtensions=".jpg;.jpeg;.png"
                      MaxFileSizeBytes="10485760"
                      UploadFileAsync="{Binding UploadFileAsync}" />
@@ -142,9 +142,9 @@ themeResources.Theme = WpfUiTheme.Light;
 | `DateTimePicker` | 选择日期和时、分、秒，按 **确定** 应用，按 **取消** 保留上次结果。 | `SelectedDateTime`（`DateTime?`） |
 
 ```xml
-<StackPanel xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
-    <controls:DateRangePicker SelectedRange="{Binding BookingRange}" />
-    <controls:DateTimePicker SelectedDateTime="{Binding AppointmentTime}" />
+<StackPanel xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
+    <UI:DateRangePicker SelectedRange="{Binding BookingRange}" />
+    <UI:DateTimePicker SelectedDateTime="{Binding AppointmentTime}" />
 </StackPanel>
 ```
 
@@ -159,7 +159,7 @@ themeResources.Theme = WpfUiTheme.Light;
 `SearchBox` 在文字左侧显示放大镜，浮动标签与输入文字共用左侧起点。**输入控件** 页提供城市名称和英文拼写示例。
 
 ```xml
-<controls:SearchBox Label="搜索城市"
+<UI:SearchBox Label="搜索城市"
                     SuggestionsSource="{Binding Cities}"
                     Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" />
 ```
@@ -173,7 +173,7 @@ themeResources.Theme = WpfUiTheme.Light;
 在 Demo 左侧选择 **输入控件**，可试用 **滑块**。拖动时，轨道填充、滑钮和数值气泡共用一个显示值，每次更新都从当前帧开始，使用 120 毫秒的二次缓出动画。
 
 ```xml
-<controls:AnimatedSlider xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:AnimatedSlider xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                          Minimum="0" Maximum="100" TickFrequency="10"
                          SmallChange="10" LargeChange="10"
                          Value="{Binding Volume}" />
@@ -192,7 +192,7 @@ themeResources.Theme = WpfUiTheme.Light;
 `RollingNumberLabel` 可绑定整数 `Value` 或小数 `DecimalValue`。设置 `DecimalPlaces` 可保留 0 至 28 位小数，默认 0 位。显示值按位数舍入并补齐末尾的零，`DecimalValue` 为空时使用 `Value`。
 
 ```xml
-<controls:RollingNumberLabel xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:RollingNumberLabel xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                              DecimalValue="{Binding Amount}" DecimalPlaces="2" Width="160" />
 ```
 
@@ -209,7 +209,7 @@ themeResources.Theme = WpfUiTheme.Light;
 `SpringButton` 继承 WPF `Button`，可使用 `Content`、`Click`、`Command` 和 `CommandParameter`，支持鼠标或空格键操作。
 
 ```xml
-<controls:SpringButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:SpringButton xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                        Content="保存"
                        Command="{Binding SaveCommand}" />
 ```
@@ -221,7 +221,7 @@ themeResources.Theme = WpfUiTheme.Light;
 `ElasticSwitch` 继承 WPF `ToggleButton`，默认关闭。`IsChecked` 支持双向绑定，可用鼠标或聚焦后按空格键切换。
 
 ```xml
-<controls:ElasticSwitch xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:ElasticSwitch xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                         IsChecked="{Binding NotificationsEnabled}"
                         AutomationProperties.Name="通知" />
 ```
@@ -233,7 +233,7 @@ themeResources.Theme = WpfUiTheme.Light;
 鼠标左键按下时，圆形波纹以实际落点为圆心向外扩散，沿按钮圆角裁剪并逐渐淡出。连续点击时，每个波纹从各自的落点播放。可点击按钮两端观察效果。
 
 ```xml
-<controls:RippleButton xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:RippleButton xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                        Content="保存"
                        Command="{Binding SaveCommand}" />
 ```
@@ -245,7 +245,7 @@ themeResources.Theme = WpfUiTheme.Light;
 选中时，对勾从左下侧沿折点画向右上方。取消选中时，对勾沿原路径从右上擦回左下，擦完后恢复空框样式。完整绘制和擦除各约 200 毫秒，动画途中切换会从当前笔画反向继续。勾选框配色随主题切换。
 
 ```xml
-<controls:AnimatedCheckBox xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+<UI:AnimatedCheckBox xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
                            Content="启用通知"
                            IsChecked="{Binding NotificationsEnabled}" />
 ```

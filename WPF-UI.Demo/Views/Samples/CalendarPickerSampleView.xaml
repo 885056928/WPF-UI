@@ -1,7 +1,7 @@
 <UserControl x:Class="WpfControls.Demo.Views.Samples.CalendarPickerSampleView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+             xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
              xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
@@ -9,10 +9,10 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20" MaxWidth="330">
             <TextBlock FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateRange}" />
-            <controls:DateRangePicker Margin="0,7,0,0" />
+            <UI:DateRangePicker Margin="0,7,0,0" />
 
             <TextBlock Margin="0,18,0,0" FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateTime}" />
-            <controls:DateTimePicker Margin="0,7,0,0" />
+            <UI:DateTimePicker Margin="0,7,0,0" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>
