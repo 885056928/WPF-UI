@@ -2,6 +2,8 @@
 
 用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。演示程序使用紧凑的左侧菜单选择控件，右侧显示对应的可交互示例。
 
+各控件的 XAML 用法、属性说明和演示截图见 [Wiki 使用指南](https://github.com/885056928/WPF-UI/wiki)。
+
 ## 构建与运行
 
 在 Windows 上安装 .NET 10 SDK，或使用支持以 .NET 10 为目标的较新 SDK。运行演示需要 .NET 10 Desktop Runtime。
