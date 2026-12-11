@@ -85,7 +85,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 在演示程序左侧选择 **输入控件**。同一页按 **浮动标签输入框**、**密码输入框** 和 **搜索框** 三组展示，组间用浅灰细线分隔。手机号和验证码并排放在第一组。
 
-### FloatingLabelTextBox
+### [FloatingLabelTextBox](https://github.com/885056928/WPF-UI/wiki/FloatingLabelTextBox)
 
 带圆角描边和浮动标签的文本输入框。设置 `Label` 指定字段名称，使用原生 `Text` 属性读写或绑定文本。
 
@@ -101,7 +101,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 **输入控件** 页包含空白的验证码输入框和预填的手机号输入框。
 
-### FloatingLabelPasswordBox
+### [FloatingLabelPasswordBox](https://github.com/885056928/WPF-UI/wiki/FloatingLabelPasswordBox)
 
 带浮动标签的密码输入框，与 `FloatingLabelTextBox` 共用圆角描边和标签动画。输入时默认遮挡，点击右侧眼睛图标切换，切换后可继续编辑。闭眼表示密码已遮挡，睁眼表示密码可见。
 
@@ -116,7 +116,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 在 **输入控件** 页可尝试遮挡输入、显示和重新隐藏密码。
 
-### FileUpload
+### [FileUpload](https://github.com/885056928/WPF-UI/wiki/FileUpload)
 
 虚线区域支持拖拽和点击多选文件，并提前显示文件限制。默认接受 `.jpg`、`.jpeg`、`.png`，单文件最大 10 MB（10 × 1024 × 1024 字节）。两种入口共用扩展名、大小和重复文件校验。
 
@@ -140,8 +140,8 @@ themeResources.Theme = WpfUiTheme.Light;
 
 | 控件 | 选择方式 | 双向绑定属性 |
 | --- | --- | --- |
-| `DateRangePicker` | 并排查看连续两个月，可在任一侧点选起止日。日期自动排序并包含两个端点，两次选择同一天可得到单日范围。 | `SelectedRange`（`DateRange?`） |
-| `DateTimePicker` | 选择日期和时、分、秒，按 **确定** 应用，按 **取消** 保留上次结果。 | `SelectedDateTime`（`DateTime?`） |
+| [`DateRangePicker`](https://github.com/885056928/WPF-UI/wiki/DateRangePicker) | 并排查看连续两个月，可在任一侧点选起止日。日期自动排序并包含两个端点，两次选择同一天可得到单日范围。 | `SelectedRange`（`DateRange?`） |
+| [`DateTimePicker`](https://github.com/885056928/WPF-UI/wiki/DateTimePicker) | 选择日期和时、分、秒，按 **确定** 应用，按 **取消** 保留上次结果。 | `SelectedDateTime`（`DateTime?`） |
 
 ```xml
 <StackPanel xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI">
@@ -156,7 +156,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 日期时间按输入的本地钟面值返回，`DateTime.Kind` 为 `Unspecified`。
 
-### 搜索框（SearchBox）
+### [搜索框（SearchBox）](https://github.com/885056928/WPF-UI/wiki/SearchBox)
 
 `SearchBox` 在文字左侧显示放大镜，浮动标签与输入文字共用左侧起点。**输入控件** 页提供城市名称和英文拼写示例。
 
@@ -170,7 +170,7 @@ themeResources.Theme = WpfUiTheme.Light;
 - 点击候选项或用方向键选中后按 Enter，即可补全 `Text`。按 Esc 收起列表并保留已输入的内容。无匹配时可继续输入任意文本。
 - 输入有内容时，点击右侧的 **×** 可清空 `Text` 并收起候选列表，光标留在输入框内。空内容和只读状态会隐藏清空按钮。
 
-### 滑块（AnimatedSlider）
+### [滑块（AnimatedSlider）](https://github.com/885056928/WPF-UI/wiki/AnimatedSlider)
 
 在 Demo 左侧选择 **输入控件**，可试用 **滑块**。拖动时，轨道填充、滑钮和数值气泡共用一个显示值，每次更新都从当前帧开始，使用 120 毫秒的二次缓出动画。
 
@@ -189,7 +189,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 `Value` 支持双向绑定，并在操作时立即更新。气泡显示动画中的数值，最多保留两位小数。方向键可调整滑块数值。
 
-### 数字滚动标签（RollingNumberLabel）
+### [数字滚动标签（RollingNumberLabel）](https://github.com/885056928/WPF-UI/wiki/RollingNumberLabel)
 
 `RollingNumberLabel` 可绑定整数 `Value` 或小数 `DecimalValue`。设置 `DecimalPlaces` 可保留 0 至 28 位小数，默认 0 位。显示值按位数舍入并补齐末尾的零，`DecimalValue` 为空时使用 `Value`。
 
@@ -206,7 +206,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。
 
-### 弹簧按钮（SpringButton）
+### [弹簧按钮（SpringButton）](https://github.com/885056928/WPF-UI/wiki/SpringButton)
 
 `SpringButton` 继承 WPF `Button`，可使用 `Content`、`Click`、`Command` 和 `CommandParameter`，支持鼠标或空格键操作。
 
@@ -218,7 +218,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 鼠标悬停在可用按钮上时，按钮底色提亮，指针切换为手形。按钮以中心为基准，按下缩到原尺寸的 96%。松手时回弹到 103.5%，再平滑恢复至 100%。缩放只影响按钮外观，布局尺寸保持稳定。
 
-### 弹性开关（ElasticSwitch）
+### [弹性开关（ElasticSwitch）](https://github.com/885056928/WPF-UI/wiki/ElasticSwitch)
 
 `ElasticSwitch` 继承 WPF `ToggleButton`，默认关闭。`IsChecked` 支持双向绑定，可用鼠标或聚焦后按空格键切换。
 
@@ -230,7 +230,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 切换时，圆点随移动横向拉长成胶囊形，到达滑轨另一端时恢复为圆形，轻微越过终点再回稳。连续切换时，动画从当前的位置和形状继续。滑轨及圆点配色随主题切换。
 
-### 波纹按钮（RippleButton）
+### [波纹按钮（RippleButton）](https://github.com/885056928/WPF-UI/wiki/RippleButton)
 
 鼠标左键按下时，圆形波纹以实际落点为圆心向外扩散，沿按钮圆角裁剪并逐渐淡出。连续点击时，每个波纹从各自的落点播放。可点击按钮两端观察效果。
 
@@ -242,7 +242,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 `RippleButton` 继承 WPF `Button`，沿用 `Click`、`Command`、`CommandParameter` 和原生键盘操作，配色随主题切换。
 
-### 勾选框（AnimatedCheckBox）
+### [勾选框（AnimatedCheckBox）](https://github.com/885056928/WPF-UI/wiki/AnimatedCheckBox)
 
 选中时，对勾从左下侧沿折点画向右上方。取消选中时，对勾沿原路径从右上擦回左下，擦完后恢复空框样式。完整绘制和擦除各约 200 毫秒，动画途中切换会从当前笔画反向继续。勾选框配色随主题切换。
 
