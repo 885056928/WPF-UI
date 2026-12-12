@@ -202,6 +202,17 @@ themeResources.Theme = WpfUiTheme.Light;
 
 在 Demo 左侧选择 **数字滚动标签**，点击 **增加** 或 **减少** 可试用两位小数滚动。
 
+### [仪表盘（Gauge）](https://github.com/885056928/WPF-UI/wiki/Gauge)
+
+`Gauge` 用弧形刻度和指针显示区间内的数值，默认范围为 0 到 100。可绑定 `Minimum`、`Maximum`、`Value`，并用 `Unit` 显示单位。超出范围的值会限制在最近的端点。
+
+```xml
+<UI:Gauge xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
+          Minimum="0" Maximum="100" Value="{Binding DeviceLoad}" Unit="%" />
+```
+
+在 Demo 的 **仪表盘** 页面拖动滑块，可查看读数更新和指针的 240 毫秒缓出动画。连续修改数值时，指针从当前角度继续。
+
 ## 按钮控件演示
 
 在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。

@@ -24,6 +24,9 @@
   <data name="DemoRollingNumberPage" xml:space="preserve"><value>数字滚动标签</value></data>
   <data name="DemoRollingDecrease" xml:space="preserve"><value>减少</value></data>
   <data name="DemoRollingIncrease" xml:space="preserve"><value>增加</value></data>
+  <data name="DemoGaugePage" xml:space="preserve"><value>仪表盘</value></data>
+  <data name="DemoGaugeLabel" xml:space="preserve"><value>设备负载</value></data>
+  <data name="DemoGaugeAdjustment" xml:space="preserve"><value>调整设备负载</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>
