@@ -2,27 +2,13 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
              xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
              xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <UserControl.Resources>
-        <Style x:Key="GroupTitleStyle" TargetType="{x:Type TextBlock}">
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
-        </Style>
-
-        <Style x:Key="GroupDividerStyle" TargetType="{x:Type Border}">
-            <!-- 细线和上下留白合用原来的组间距。 -->
-            <Setter Property="Height" Value="1" />
-            <Setter Property="Margin" Value="0,4,0,5" />
-            <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
-            <Setter Property="SnapsToDevicePixels" Value="True" />
-        </Style>
-
         <x:Array x:Key="Cities" Type="{x:Type system:String}">
             <system:String>北京 Beijing</system:String>
             <system:String>南京 Nanjing</system:String>
@@ -38,43 +24,60 @@
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="16,12" MaxWidth="360">
-            <StackPanel>
-                <TextBlock x:Name="FloatingSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoFloatingGroup}" />
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="3*" />
-                        <ColumnDefinition Width="8" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <UI:FloatingLabelTextBox Label="{localization:LocalizedText DemoPhone}" Text="138 0013 8000" />
-                    <UI:FloatingLabelTextBox Grid.Column="2" Label="{localization:LocalizedText DemoCode}" />
-                </Grid>
-            </StackPanel>
+        <StackPanel Margin="24,16" MaxWidth="760">
+            <samples:SampleSection x:Name="FloatingSection" ControlType="{x:Type UI:FloatingLabelTextBox}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <Grid MaxWidth="400">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <UI:FloatingLabelTextBox Label="{localization:LocalizedText DemoPhone}" Text="138 0013 8000" />
+                            <UI:FloatingLabelTextBox Grid.Column="2" Label="{localization:LocalizedText DemoCode}" />
+                        </Grid>
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
 
-            <Border Style="{StaticResource GroupDividerStyle}" />
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
 
-            <StackPanel>
-                <TextBlock x:Name="PasswordSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoPasswordGroup}" />
-                <UI:FloatingLabelPasswordBox Label="{localization:LocalizedText DemoPassword}" />
-            </StackPanel>
+            <samples:SampleSection x:Name="PasswordSection" ControlType="{x:Type UI:FloatingLabelPasswordBox}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <UI:FloatingLabelPasswordBox MaxWidth="360" Label="{localization:LocalizedText DemoPassword}" />
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
 
-            <Border Style="{StaticResource GroupDividerStyle}" />
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
 
-            <StackPanel>
-                <TextBlock x:Name="SearchSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSearchGroup}" />
-                <UI:SearchBox Label="{localization:LocalizedText DemoSearchLabel}" SuggestionsSource="{StaticResource Cities}" />
-                <TextBlock Margin="0,5,0,0" TextWrapping="Wrap"
-                           Text="{localization:LocalizedText DemoSearchHint}" />
-            </StackPanel>
+            <samples:SampleSection x:Name="SearchSection" ControlType="{x:Type UI:SearchBox}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <StackPanel MaxWidth="360">
+                            <UI:SearchBox Label="{localization:LocalizedText DemoSearchLabel}" SuggestionsSource="{StaticResource Cities}" />
+                            <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoSearchHint}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
 
-            <Border Style="{StaticResource GroupDividerStyle}" />
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
 
-            <StackPanel>
-                <TextBlock x:Name="SliderSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSliderGroup}" />
-                <UI:AnimatedSlider Minimum="0" Maximum="100" Value="60" TickFrequency="10" SmallChange="10" LargeChange="10"
-                                         AutomationProperties.Name="{localization:LocalizedText DemoSliderGroup}" />
-            </StackPanel>
+            <samples:SampleSection x:Name="SliderSection" ControlType="{x:Type UI:AnimatedSlider}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <UI:AnimatedSlider MaxWidth="360" Minimum="0" Maximum="100" Value="60"
+                                           TickFrequency="10" SmallChange="10" LargeChange="10"
+                                           AutomationProperties.Name="{localization:LocalizedText DemoSliderGroup}" />
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

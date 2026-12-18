@@ -38,7 +38,14 @@ public partial class MainWindow : Window
         }
 
         object firstMatch = CatalogMenu.Items[0];
-        CatalogMenu.SelectedItem = firstMatch;
+        if (ReferenceEquals(CatalogMenu.SelectedItem, firstMatch))
+        {
+            LocateSection((DemoControlEntry)firstMatch);
+        }
+        else
+        {
+            CatalogMenu.SelectedItem = firstMatch;
+        }
         CatalogMenu.ScrollIntoView(firstMatch);
         CatalogMenu.UpdateLayout();
         if (CatalogMenu.ItemContainerGenerator.ContainerFromItem(firstMatch) is ListBoxItem item)
@@ -47,6 +54,15 @@ public partial class MainWindow : Window
         }
 
         e.Handled = true;
+    }
+
+    private void CatalogItem_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        // 手动滚动分组页后，再点当前菜单项也能回到对应示例。
+        if (sender is ListBoxItem { IsSelected: true, Content: DemoControlEntry entry })
+        {
+            LocateSection(entry);
+        }
     }
 
     private void CatalogMenu_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -59,19 +75,27 @@ public partial class MainWindow : Window
         }
 
         activeEntry = entry;
-        var page = (FrameworkElement)CatalogContent.FindResource(entry.Page);
-        CatalogContent.Content = page;
-        if (entry.SectionName is { } sectionName && page.FindName(sectionName) is FrameworkElement section)
+        CatalogContent.Content = CatalogContent.FindResource(entry.Page);
+        LocateSection(entry);
+    }
+
+    private void LocateSection(DemoControlEntry entry)
+    {
+        if (entry.SectionName is not { } sectionName ||
+            CatalogContent.Content is not UserControl { Content: ScrollViewer viewer } page ||
+            page.FindName(sectionName) is not FrameworkElement section)
         {
-            // 等页面进入视觉树后定位；快速切换时只响应最新选中项。
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
-            {
-                if (ReferenceEquals(CatalogMenu.SelectedItem, entry))
-                {
-                    section.BringIntoView();
-                }
-            });
+            return;
         }
+
+        // 布局完成后将本组标题对齐到内容区顶部，避免较长的代码块把预览挤出视口。
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+        {
+            if (ReferenceEquals(CatalogMenu.SelectedItem, entry) && viewer.Content is FrameworkElement content)
+            {
+                viewer.ScrollToVerticalOffset(section.TranslatePoint(new Point(), content).Y);
+            }
+        });
     }
 
     private void CatalogItems_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)

@@ -19,6 +19,8 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 Demo 默认窗口尺寸为 1040 × 720（WPF 设备无关单位）。左侧目录分为输入控件、按钮控件、日期选择器、文件上传和数据显示，目录可独立滚动。搜索支持中英文名称、分类名称和控件类型名。点击结果可定位到该控件，按 Enter 打开第一条结果。主题和语言在顶栏切换。
 
+每个控件都有 **实时预览**、**复制 XAML** 和 **打开 Wiki**。输入控件、按钮控件和日期选择器各自共用一个分组页，点击左侧控件名可跳到对应示例。复制的代码包含 `UI` 命名空间和示例初始值，预览中输入的密码、文件路径等内容不会写入代码。搜索框示例自带候选项，上传示例需要在 ViewModel 中提供 `UploadFileAsync` 回调。
+
 ## 多语言
 
 首次启动 Demo 时使用**简体中文**，可在顶栏的**语言**下拉框切换为 **English**。菜单、控件提示、日历月份及星期、已有上传状态和校验信息会即时更新，当前输入、选中值和主题保持不变。
@@ -65,7 +67,7 @@ themeResources.Theme = WpfUiTheme.Light;
 | `WPF-UI/Controls/` | 控件类与交互逻辑，也可存放固定布局的 `UserControl`。 |
 | `WPF-UI/Themes/Generic.xaml` | 可换模板控件的默认样式入口。 |
 | `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
-| `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示主窗口的左侧菜单提供入口。 |
+| `WPF-UI.Demo/Views/Samples/` | 控件演示页。`SampleSection` 统一预览和操作区，`SampleXaml.cs` 提供可复制的示例。 |
 | `WPF-UI.Demo/DemoCatalog.cs` | 演示目录项及其分类、名称、控件类型和示例位置，供导航与搜索共用。 |
 | `WPF-UI.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
 | `WPF-UI.Demo/Assets/DemoIcon.ico` | Demo 主窗口与 Windows 可执行文件共用的多尺寸图标，采用青绿色圆角底和白色 `UI` 字标。 |
@@ -78,8 +80,8 @@ themeResources.Theme = WpfUiTheme.Light;
 
 1. 确定控件用途、公开属性、默认值和边界行为，再选择样式、`UserControl` 或可换模板的控件。
 2. 将控件实现放进 `Controls/`。可换模板的控件使用同名或与同类控件共用的样式字典，统一由 `Themes/Generic.xaml` 引入。原生控件的可选样式可按需放进独立的 `Styles/` 目录。
-3. 添加或扩展演示页，在 `WPF-UI.Demo/DemoCatalog.cs` 注册控件目录项。新增页面时，将其加入 `MainWindow.xaml` 的内容资源。根据控件用途展示默认用法、数据绑定和关键边界。
-4. 构建解决方案并运行演示页，检查默认样式、相关交互和 WPF 绑定输出。
+3. 在 `WPF-UI.Demo/DemoCatalog.cs` 注册控件目录项，用 `SampleSection` 承载交互预览，在 `SampleXaml.cs` 添加对应片段。分组页的示例名称应与目录中的 `SectionName` 一致。新增页面时，将其加入 `MainWindow.xaml` 的内容资源。
+4. 构建解决方案并运行演示页，检查导航定位、交互、绑定、复制的 XAML 和以控件类型名命名的 Wiki 页面。
 5. 更新 README 中的控件清单，记录用法、默认值和兼容性相关约定。
 
 ## 控件清单

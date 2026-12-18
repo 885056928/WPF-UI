@@ -39,7 +39,7 @@ internal static class DemoCatalog
     internal static readonly ResourceManager Strings = new(
         "WpfControls.Demo.Localization.DemoStrings", typeof(DemoCatalog).Assembly);
 
-    internal static DemoControlEntry[] CreateEntries() =>
+    internal static DemoControlEntry[] Entries { get; } =
     [
         new("DemoInputPage", "DemoFloatingGroup", typeof(FloatingLabelTextBox), DemoPage.Input, "FloatingSection"),
         new("DemoInputPage", "DemoPasswordGroup", typeof(FloatingLabelPasswordBox), DemoPage.Input, "PasswordSection"),

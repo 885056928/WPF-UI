@@ -37,7 +37,8 @@
   <data name="DemoGaugeBindingHint" xml:space="preserve"><value>Replace Value="68" with Value="{Binding DeviceLoad}" to display a value from your view model.</value></data>
   <data name="DemoXamlCopied" xml:space="preserve"><value>Copied to clipboard</value></data>
   <data name="DemoCopyFailed" xml:space="preserve"><value>Could not write to the clipboard. Select and copy the code manually.</value></data>
-  <data name="DemoWikiFailed" xml:space="preserve"><value>Could not open the default browser. Follow the Gauge Wiki link in the README.</value></data>
+  <data name="DemoWikiFailed" xml:space="preserve"><value>Could not open the default browser. Follow the control’s Wiki link in the README.</value></data>
+  <data name="DemoUploadBindingHint" xml:space="preserve"><value>Expose an UploadFileAsync property of type FileUploadHandler on your view model to handle uploads.</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>Floating label inputs</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>Phone number</value></data>
   <data name="DemoCode" xml:space="preserve"><value>Code</value></data>

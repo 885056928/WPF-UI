@@ -1,0 +1,43 @@
+<UserControl x:Class="WpfControls.Demo.Views.Samples.SampleSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
+             xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
+             Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
+
+    <StackPanel>
+        <TextBlock FontSize="26" FontWeight="SemiBold" x:Name="SectionTitle" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+        <TextBlock Margin="0,3,0,14" x:Name="TypeName"
+                   Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}" />
+
+        <Border Padding="16,12" CornerRadius="8" BorderThickness="1"
+                Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Surface}}"
+                BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}">
+            <StackPanel>
+                <TextBlock FontWeight="SemiBold" Text="{localization:LocalizedText DemoPreview}" />
+                <ContentPresenter x:Name="PreviewHost" Content="{Binding}" Margin="0,8,0,4" />
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="0,16,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="XAML" />
+            <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
+                <Button x:Name="CopyXamlButton" Padding="10,4" Margin="0,0,6,0"
+                        Content="{localization:LocalizedText DemoCopyXaml}" Click="CopyXamlButton_Click" />
+                <Button x:Name="WikiButton" Padding="10,4"
+                        Content="{localization:LocalizedText DemoOpenWiki}" Click="WikiButton_Click" />
+            </WrapPanel>
+        </Grid>
+        <TextBox x:Name="XamlCode" Padding="10,8" IsReadOnly="True" FontFamily="Consolas"
+                 AutomationProperties.Name="XAML" TextWrapping="Wrap"
+                 Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Panel}}" />
+        <TextBlock Margin="0,6,0,0" TextWrapping="Wrap"
+                   x:Name="BindingHint" Visibility="Collapsed"
+                   Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=MutedText}}" />
+        <TextBlock x:Name="ActionStatus" Visibility="Collapsed" Margin="0,5,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+</UserControl>

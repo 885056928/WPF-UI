@@ -1,61 +1,79 @@
 <UserControl x:Class="WpfControls.Demo.Views.Samples.ButtonControlsSampleView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:samples="clr-namespace:WpfControls.Demo.Views.Samples"
              xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
              xmlns:theming="clr-namespace:WpfControls.Theming;assembly=WPF-UI"
              xmlns:localization="clr-namespace:WpfControls.Localization;assembly=WPF-UI"
              Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Text}}">
 
     <UserControl.Resources>
-        <Style x:Key="GroupTitleStyle" TargetType="{x:Type TextBlock}">
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
-        </Style>
+        <DataTemplate x:Key="SwitchPreview">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <UI:ElasticSwitch x:Name="DemoSwitch" AutomationProperties.Name="{localization:LocalizedText DemoElasticSwitchGroup}" />
+                <TextBlock Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{localization:LocalizedText DemoSwitchOff}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=DemoSwitch}" Value="True">
+                                    <Setter Property="Text" Value="{localization:LocalizedText DemoSwitchOn}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </DataTemplate>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="16,12" MaxWidth="360">
-            <StackPanel Margin="0,0,0,16">
-                <TextBlock x:Name="SwitchSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoElasticSwitchGroup}" />
-                <StackPanel Orientation="Horizontal">
-                    <UI:ElasticSwitch x:Name="DemoSwitch"
-                                            AutomationProperties.Name="{localization:LocalizedText DemoElasticSwitchGroup}" />
-                    <TextBlock Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Text" Value="{localization:LocalizedText DemoSwitchOff}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsChecked, ElementName=DemoSwitch}" Value="True">
-                                        <Setter Property="Text" Value="{localization:LocalizedText DemoSwitchOn}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </StackPanel>
-            </StackPanel>
+        <StackPanel Margin="24,16" MaxWidth="760">
+            <samples:SampleSection x:Name="SwitchSection" ControlType="{x:Type UI:ElasticSwitch}"
+                                   Preview="{StaticResource SwitchPreview}" />
 
-            <StackPanel Margin="0,0,0,16">
-                <TextBlock x:Name="SpringSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSpringGroup}" />
-                <UI:SpringButton HorizontalAlignment="Left" MinWidth="132"
-                                       Content="{localization:LocalizedText DemoSpringGroup}" />
-                <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoSpringHint}" />
-            </StackPanel>
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
 
-            <StackPanel Margin="0,0,0,16">
-                <TextBlock x:Name="RippleSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoRippleGroup}" />
-                <UI:RippleButton HorizontalAlignment="Left" Width="200" Height="48"
-                                       Content="{localization:LocalizedText DemoRippleGroup}" />
-                <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoRippleHint}" />
-            </StackPanel>
+            <samples:SampleSection x:Name="SpringSection" ControlType="{x:Type UI:SpringButton}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <StackPanel>
+                            <UI:SpringButton HorizontalAlignment="Center" MinWidth="132"
+                                             Content="{localization:LocalizedText DemoSpringGroup}" />
+                            <TextBlock Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                                       Text="{localization:LocalizedText DemoSpringHint}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
 
-            <StackPanel>
-                <TextBlock x:Name="CheckBoxSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoCheckBoxGroup}" />
-                <UI:AnimatedCheckBox HorizontalAlignment="Left"
-                                           Content="{localization:LocalizedText DemoCheckBoxLabel}" />
-            </StackPanel>
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
+
+            <samples:SampleSection x:Name="RippleSection" ControlType="{x:Type UI:RippleButton}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <StackPanel>
+                            <UI:RippleButton HorizontalAlignment="Center" Width="200" Height="48"
+                                             Content="{localization:LocalizedText DemoRippleGroup}" />
+                            <TextBlock Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                                       Text="{localization:LocalizedText DemoRippleHint}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
+
+            <Border Height="1" Margin="0,20"
+                    Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type theming:WpfUiThemeDictionary}, ResourceId=Divider}}" />
+
+            <samples:SampleSection x:Name="CheckBoxSection" ControlType="{x:Type UI:AnimatedCheckBox}">
+                <samples:SampleSection.Preview>
+                    <DataTemplate>
+                        <UI:AnimatedCheckBox HorizontalAlignment="Center" Content="{localization:LocalizedText DemoCheckBoxLabel}" />
+                    </DataTemplate>
+                </samples:SampleSection.Preview>
+            </samples:SampleSection>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

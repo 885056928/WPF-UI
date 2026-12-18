@@ -37,7 +37,8 @@
   <data name="DemoGaugeBindingHint" xml:space="preserve"><value>将 Value="68" 换成 Value="{Binding DeviceLoad}"，即可显示 ViewModel 提供的数值。</value></data>
   <data name="DemoXamlCopied" xml:space="preserve"><value>已复制到剪贴板</value></data>
   <data name="DemoCopyFailed" xml:space="preserve"><value>无法写入剪贴板，请选中代码后手动复制。</value></data>
-  <data name="DemoWikiFailed" xml:space="preserve"><value>无法打开默认浏览器，请从 README 访问仪表盘 Wiki。</value></data>
+  <data name="DemoWikiFailed" xml:space="preserve"><value>无法打开默认浏览器，请从 README 访问对应控件的 Wiki。</value></data>
+  <data name="DemoUploadBindingHint" xml:space="preserve"><value>在 ViewModel 中提供 FileUploadHandler 类型的 UploadFileAsync 属性，接入自己的上传逻辑。</value></data>
   <data name="DemoFloatingGroup" xml:space="preserve"><value>浮动标签输入框</value></data>
   <data name="DemoPhone" xml:space="preserve"><value>手机号</value></data>
   <data name="DemoCode" xml:space="preserve"><value>验证码</value></data>

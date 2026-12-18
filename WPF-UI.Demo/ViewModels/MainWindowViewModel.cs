@@ -15,7 +15,7 @@ internal sealed class MainWindowViewModel
         this.themeResources = themeResources;
         this.languageResources = languageResources;
         this.settingsPath = settingsPath;
-        Controls = new ListCollectionView(DemoCatalog.CreateEntries());
+        Controls = new ListCollectionView(DemoCatalog.Entries);
         Controls.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DemoControlEntry.CategoryKey)));
         Controls.Filter = MatchesSearch;
     }
