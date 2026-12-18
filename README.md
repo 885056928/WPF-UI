@@ -1,6 +1,6 @@
 # WPF 自定义控件库
 
-用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。演示程序使用紧凑的左侧菜单选择控件，右侧显示对应的可交互示例。
+用于个人 WPF 项目的可复用控件库，目标框架为 `net10.0-windows`。Demo 提供按用途分组的控件目录、搜索和可交互示例。
 
 各控件的 XAML 用法、属性说明和演示截图见 [Wiki 使用指南](https://github.com/885056928/WPF-UI/wiki)。
 
@@ -17,11 +17,11 @@ dotnet run --project .\WPF-UI.Demo\WPF-UI.Demo.csproj
 
 使用 Visual Studio 时，打开 `WPF-UI.sln`，将 `WPF-UI.Demo` 设为启动项目。
 
-Demo 默认窗口尺寸为 960 × 600（WPF 设备无关单位）。缩小窗口时，左侧控件菜单可滚动，主题和语言选项固定在侧栏底部。
+Demo 默认窗口尺寸为 1040 × 720（WPF 设备无关单位）。左侧目录分为输入控件、按钮控件、日期选择器、文件上传和数据显示，目录可独立滚动。搜索支持中英文名称、分类名称和控件类型名。点击结果可定位到该控件，按 Enter 打开第一条结果。主题和语言在顶栏切换。
 
 ## 多语言
 
-首次启动 Demo 时使用**简体中文**，可在左侧底部的**语言**下拉框切换为 **English**。菜单、控件提示、日历月份及星期、已有上传状态和校验信息会即时更新，当前输入、选中值和主题保持不变。
+首次启动 Demo 时使用**简体中文**，可在顶栏的**语言**下拉框切换为 **English**。菜单、控件提示、日历月份及星期、已有上传状态和校验信息会即时更新，当前输入、选中值和主题保持不变。
 
 自己的 WPF 项目可在窗口或应用资源中合并 `WpfUiLanguageDictionary`。控件使用当前语言的内置文案，窗口也可绑定字典的语言资源，以便原生元素使用对应的文化设置。
 
@@ -38,7 +38,7 @@ languageResources.Language = WpfUiLanguage.English;
 
 ## 主题
 
-首次启动 Demo 时使用 **明亮**。在左侧菜单底部的 **主题** 下拉框，可切换到深灰色的 **工业灰** 或接近黑色的 **暗夜**。切换时保留当前页面的输入和选中值。
+首次启动 Demo 时使用 **明亮**。在顶栏的 **主题** 下拉框，可切换到深灰色的 **工业灰** 或接近黑色的 **暗夜**。切换时保留当前页面的输入和选中值。
 
 切换主题或语言后，Demo 会将两项设置保存到当前 Windows 用户的 `%LOCALAPPDATA%\WPF-UI.Demo\settings.json`，下次启动自动恢复。设置缺失或无效时，对应项使用默认值。
 
@@ -66,6 +66,7 @@ themeResources.Theme = WpfUiTheme.Light;
 | `WPF-UI/Themes/Generic.xaml` | 可换模板控件的默认样式入口。 |
 | `WPF-UI/Themes/Controls/` | 按控件命名的默认样式字典，由 `Generic.xaml` 引入。 |
 | `WPF-UI.Demo/Views/Samples/` | 控件演示页，由演示主窗口的左侧菜单提供入口。 |
+| `WPF-UI.Demo/DemoCatalog.cs` | 演示目录项及其分类、名称、控件类型和示例位置，供导航与搜索共用。 |
 | `WPF-UI.Demo/ViewModels/` | 演示需要的绑定数据、命令和交互状态。 |
 | `WPF-UI.Demo/Assets/DemoIcon.ico` | Demo 主窗口与 Windows 可执行文件共用的多尺寸图标，采用青绿色圆角底和白色 `UI` 字标。 |
 
@@ -77,13 +78,13 @@ themeResources.Theme = WpfUiTheme.Light;
 
 1. 确定控件用途、公开属性、默认值和边界行为，再选择样式、`UserControl` 或可换模板的控件。
 2. 将控件实现放进 `Controls/`。可换模板的控件使用同名或与同类控件共用的样式字典，统一由 `Themes/Generic.xaml` 引入。原生控件的可选样式可按需放进独立的 `Styles/` 目录。
-3. 添加演示页，并在 `WPF-UI.Demo/MainWindow.xaml` 的侧边菜单中注册对应演示页。根据控件用途展示默认用法、数据绑定和关键边界。
+3. 添加或扩展演示页，在 `WPF-UI.Demo/DemoCatalog.cs` 注册控件目录项。新增页面时，将其加入 `MainWindow.xaml` 的内容资源。根据控件用途展示默认用法、数据绑定和关键边界。
 4. 构建解决方案并运行演示页，检查默认样式、相关交互和 WPF 绑定输出。
 5. 更新 README 中的控件清单，记录用法、默认值和兼容性相关约定。
 
 ## 控件清单
 
-在演示程序左侧选择 **输入控件**。同一页按 **浮动标签输入框**、**密码输入框** 和 **搜索框** 三组展示，组间用浅灰细线分隔。手机号和验证码并排放在第一组。
+在演示程序左侧的 **输入控件** 分类中选择示例，可直接定位到同页的对应分组。分组以浅灰细线分隔。手机号和验证码并排放在浮动标签输入框组。
 
 ### [FloatingLabelTextBox](https://github.com/885056928/WPF-UI/wiki/FloatingLabelTextBox)
 
@@ -136,7 +137,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### 日期选择器
 
-在演示程序左侧选择 **日期选择器**，可体验两种模式。
+在演示程序左侧的 **日期选择器** 分类中，可选择日期范围或日期和时间示例。
 
 | 控件 | 选择方式 | 双向绑定属性 |
 | --- | --- | --- |
@@ -172,7 +173,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 ### [滑块（AnimatedSlider）](https://github.com/885056928/WPF-UI/wiki/AnimatedSlider)
 
-在 Demo 左侧选择 **输入控件**，可试用 **滑块**。拖动时，轨道填充、滑钮和数值气泡共用一个显示值，每次更新都从当前帧开始，使用 120 毫秒的二次缓出动画。
+在 Demo 左侧选择 **输入控件 → 滑块**。拖动时，轨道填充、滑钮和数值气泡共用一个显示值，每次更新都从当前帧开始，使用 120 毫秒的二次缓出动画。
 
 ```xml
 <UI:AnimatedSlider xmlns:UI="clr-namespace:WpfControls.Controls;assembly=WPF-UI"
@@ -200,7 +201,7 @@ themeResources.Theme = WpfUiTheme.Light;
 
 数值改变时，数字沿纵向滚动，以 500 毫秒的三次缓出曲线减速到目标值。小数点独立显示，连续更新从当前滚动位置继续。小数显示默认右对齐，指定控件宽度可在整数位进位或缩减时固定小数点的水平位置。
 
-在 Demo 左侧选择 **数字滚动标签**，点击 **增加** 或 **减少** 可试用两位小数滚动。
+在 Demo 左侧选择 **数据显示 → 数字滚动标签**，点击 **增加** 或 **减少** 可试用两位小数滚动。
 
 ### [仪表盘（Gauge）](https://github.com/885056928/WPF-UI/wiki/Gauge)
 
@@ -211,11 +212,11 @@ themeResources.Theme = WpfUiTheme.Light;
           Minimum="0" Maximum="100" Value="{Binding DeviceLoad}" Unit="%" />
 ```
 
-在 Demo 的 **仪表盘** 页面拖动滑块，可查看读数更新和指针的 240 毫秒缓出动画。连续修改数值时，指针从当前角度继续。
+在 Demo 左侧选择 **数据显示 → 仪表盘**，或搜索 `Gauge`。拖动预览区的滑块，可查看读数更新和指针的 240 毫秒缓出动画。连续修改数值时，指针从当前角度继续。点击 **复制 XAML** 可复制带命名空间声明的示例，点击 **打开 Wiki** 可在默认浏览器查看用法和截图。
 
 ## 按钮控件演示
 
-在 Demo 左侧选择 **按钮控件**，同一页可试用 **弹性开关**、**弹簧按钮**、**波纹按钮** 和 **勾选框**。窗口较矮时可在页面内滚动。
+在 Demo 左侧的 **按钮控件** 分类中，可直接定位到同页的 **弹性开关**、**弹簧按钮**、**波纹按钮** 或 **勾选框**。窗口较矮时可在页面内滚动。
 
 ### [弹簧按钮（SpringButton）](https://github.com/885056928/WPF-UI/wiki/SpringButton)
 

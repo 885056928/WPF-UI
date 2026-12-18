@@ -40,7 +40,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="16,12" MaxWidth="360">
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoFloatingGroup}" />
+                <TextBlock x:Name="FloatingSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoFloatingGroup}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="3*" />
@@ -55,14 +55,14 @@
             <Border Style="{StaticResource GroupDividerStyle}" />
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoPasswordGroup}" />
+                <TextBlock x:Name="PasswordSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoPasswordGroup}" />
                 <UI:FloatingLabelPasswordBox Label="{localization:LocalizedText DemoPassword}" />
             </StackPanel>
 
             <Border Style="{StaticResource GroupDividerStyle}" />
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSearchGroup}" />
+                <TextBlock x:Name="SearchSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSearchGroup}" />
                 <UI:SearchBox Label="{localization:LocalizedText DemoSearchLabel}" SuggestionsSource="{StaticResource Cities}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap"
                            Text="{localization:LocalizedText DemoSearchHint}" />
@@ -71,7 +71,7 @@
             <Border Style="{StaticResource GroupDividerStyle}" />
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSliderGroup}" />
+                <TextBlock x:Name="SliderSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSliderGroup}" />
                 <UI:AnimatedSlider Minimum="0" Maximum="100" Value="60" TickFrequency="10" SmallChange="10" LargeChange="10"
                                          AutomationProperties.Name="{localization:LocalizedText DemoSliderGroup}" />
             </StackPanel>

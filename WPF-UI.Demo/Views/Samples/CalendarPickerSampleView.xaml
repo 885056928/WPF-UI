@@ -8,10 +8,10 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20" MaxWidth="330">
-            <TextBlock FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateRange}" />
+            <TextBlock x:Name="RangeSection" FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateRange}" />
             <UI:DateRangePicker Margin="0,7,0,0" />
 
-            <TextBlock Margin="0,18,0,0" FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateTime}" />
+            <TextBlock x:Name="DateTimeSection" Margin="0,18,0,0" FontWeight="SemiBold" Text="{localization:LocalizedText DemoDateTime}" />
             <UI:DateTimePicker Margin="0,7,0,0" />
         </StackPanel>
     </ScrollViewer>

@@ -18,7 +18,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="16,12" MaxWidth="360">
             <StackPanel Margin="0,0,0,16">
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoElasticSwitchGroup}" />
+                <TextBlock x:Name="SwitchSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoElasticSwitchGroup}" />
                 <StackPanel Orientation="Horizontal">
                     <UI:ElasticSwitch x:Name="DemoSwitch"
                                             AutomationProperties.Name="{localization:LocalizedText DemoElasticSwitchGroup}" />
@@ -38,21 +38,21 @@
             </StackPanel>
 
             <StackPanel Margin="0,0,0,16">
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSpringGroup}" />
+                <TextBlock x:Name="SpringSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoSpringGroup}" />
                 <UI:SpringButton HorizontalAlignment="Left" MinWidth="132"
                                        Content="{localization:LocalizedText DemoSpringGroup}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoSpringHint}" />
             </StackPanel>
 
             <StackPanel Margin="0,0,0,16">
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoRippleGroup}" />
+                <TextBlock x:Name="RippleSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoRippleGroup}" />
                 <UI:RippleButton HorizontalAlignment="Left" Width="200" Height="48"
                                        Content="{localization:LocalizedText DemoRippleGroup}" />
                 <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" Text="{localization:LocalizedText DemoRippleHint}" />
             </StackPanel>
 
             <StackPanel>
-                <TextBlock Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoCheckBoxGroup}" />
+                <TextBlock x:Name="CheckBoxSection" Style="{StaticResource GroupTitleStyle}" Text="{localization:LocalizedText DemoCheckBoxGroup}" />
                 <UI:AnimatedCheckBox HorizontalAlignment="Left"
                                            Content="{localization:LocalizedText DemoCheckBoxLabel}" />
             </StackPanel>

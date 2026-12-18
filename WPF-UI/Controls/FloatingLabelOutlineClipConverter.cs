@@ -33,6 +33,12 @@ internal sealed class FloatingLabelOutlineClipConverter : IMultiValueConverter
 
         // 动画经过上描边时，缺口按标签当前缩放比例调整，标签移开后再恢复完整描边。
         double scaledNotchWidth = notchWidth - labelWidth * (1d - labelScale);
+        if (scaledNotchWidth <= 0)
+        {
+            // 控件移出视觉树时，标签和边框的测量值可能分开失效，此时无需裁出缺口。
+            return DependencyProperty.UnsetValue;
+        }
+
         var bounds = new RectangleGeometry(new Rect(0, 0, width, height));
         var notch = new RectangleGeometry(new Rect(notchLeft, 0, scaledNotchWidth, notchHeight));
         var clip = new CombinedGeometry(GeometryCombineMode.Exclude, bounds, notch);
